@@ -83,7 +83,7 @@ def table(s,rows,x,y,widths,rowheights,fontsize=14):
                 c._tc.get_or_add_tcPr().append(parse_xml(f'<{tag} {nsdecls("a")} w="6000"><a:solidFill><a:srgbClr val="3A3423"/></a:solidFill></{tag}>'))
     return sh
 
-def movie(s,filename,x=.55,y=1.02,w=7.5):
+def movie(s,filename,x=0,y=0,w=ds.SLIDE_W_IN):
     h=w*9/16
     m=s.shapes.add_movie(filename,Inches(x),Inches(y),Inches(w),Inches(h),poster_frame_image=filename.replace('.mp4','_poster.png'),mime_type='video/mp4')
     # python-pptx writes an empty relationship ID for a self-contained media

@@ -30,14 +30,14 @@ from scipy.spatial import Voronoi
 import deck_style as ds
 
 ROOT=Path(__file__).resolve().parent
-QA=ROOT/'review_build'/'v2';QA.mkdir(parents=True,exist_ok=True)
+QA=ROOT/'review_build'/'v3';QA.mkdir(parents=True,exist_ok=True)
 BG='#0D0D0D';GOLD='#D4AF37';TEAL='#2DD4BF';WHITE='#EFEFEA';MUTED='#ABAFAF';RED='#F08068'
 FPS=20;HOLD=50
 SPECS={
  'quant_stage1_uniform':8,
  'quant_stage2_lloydmax':10,
  'quant_stage3_vq_packing':10,
- 'oscar_spectral_vs_hadamard':12,
+ 'oscar_spectral_vs_hadamard':5.5,
  'kvarn_temporal_scores':12,
  'pipeline_oscar_kvarn_vq':15,
 }
@@ -110,7 +110,7 @@ def prepare():
     p_mse=[float(np.mean((p_raw-a)**2)/np.mean(p_raw**2)) for a in recs]
     data={'x':x,'y':y,'uniform':uniform,'lm':lm,'vq':vq,'H2':H2,
           'C':C,'mh':mh,'U':U,'eig':eig,'R':R,'mr':mr,'Q':Q,
-          'raw':raw,'xh':xh,'bal':bal,'states':states,'sr':sr,'sc':sc,
+          'raw':raw,'xh':xh,'bal':bal,'states':states,'sr':sr,'sc':sc,'qa':qa,
           'p_raw':p_raw,'p_rot':p_rot,'p_bal':p_bal,'p_states':p_states,'pvq':pvq}
     np.savez_compressed(QA/'synthetic_data.npz',**data)
     metrics={'seed':20261130,'quant_mse':mses,'test_points':6000,'training_points':18000,
@@ -129,8 +129,13 @@ class Scene:
         plt.rcParams.update({'font.family':'DejaVu Sans','font.size':16,'text.color':WHITE,
                              'axes.labelcolor':MUTED,'xtick.color':MUTED,'ytick.color':MUTED})
         self.fig=plt.figure(figsize=ds.FIGSIZE_16_9,dpi=ds.DPI_16_9,facecolor=BG)
-        self.fig.text(.045,.94,title,color=GOLD,fontsize=25,weight='bold')
-        if subtitle:self.fig.text(.045,.885,subtitle,color=MUTED,fontsize=16)
+        # Reserved top-left brand and top-right folio are overlaid in PPTX.
+        title_artist=self.fig.text(.205,.965,title,color=GOLD,fontsize=22,
+                                   weight='bold',va='top')
+        self.fig.canvas.draw()
+        width=title_artist.get_window_extent(self.fig.canvas.get_renderer()).width
+        if width>1920*.69:title_artist.set_fontsize(22*1920*.69/width)
+        if subtitle:self.fig.text(.045,.875,subtitle,color=MUTED,fontsize=15,va='top')
         self.art=[]
     def dyn(self,a):
         a.set_animated(True);self.art.append(a);return a
@@ -245,113 +250,16 @@ def quant_scene(name,data,metrics):
     return sc.render(name,update)
 
 def spectral_scene(name,data,metrics):
-    sc=Scene('OSCAR: сначала собственный базис, затем Hadamard','Одинаковые запросы Q и frozen-error модель остатка E. d = 8, синтетическая иллюстрация.')
-    axs=[sc.axis([.06,.37,.38,.38]),sc.axis([.56,.37,.38,.38])]
-    cmap=LinearSegmentedColormap.from_list('cov',['#2b675e',BG,GOLD])
-    ims=[];profiles=[];diagonal_labels=[]
-    for j,ax in enumerate(axs):
-        ims.append(sc.dyn(ax.imshow(data['mh'] if j==0 else data['C'],cmap=cmap,vmin=-1.8,vmax=1.8,aspect='auto')))
-        ax.set_xticks(range(8));ax.set_yticks(range(8));ax.tick_params(labelsize=12)
-        diagonal_labels.append([sc.dyn(ax.text(i,i,'',ha='center',va='center',fontsize=13,color=WHITE)) for i in range(8)])
-        b=sc.axis([.06+j*.5,.19,.38,.12]);b.set(ylim=(0,2),xticks=[],yticks=[1,2]);b.axhline(1,color=MUTED,lw=1)
-        profiles.append([sc.dyn(a) for a in b.bar(range(8),np.ones(8),color=GOLD if j==0 else TEAL)])
-    sc.fig.text(.06,.80,'Только Hadamard',fontsize=21,color=GOLD,weight='bold')
-    right=sc.txt(.56,.80,'',size=21,color=TEAL,weight='bold')
-    leftm=sc.txt(.06,.14,'',size=19,color=GOLD);rightm=sc.txt(.56,.14,'',size=19,color=TEAL)
-    sc.fig.text(.045,.045,'1.72 / 1.00 соответствуют метрике табл. 10. Var(Δлогитов) ниже: синтетическая frozen-error модель.',fontsize=12,color=MUTED)
-    def update(p):
-        mh=data['mh'];eig=np.diag(data['eig']);mr=data['mr']
-        if p<.55:
-            u=smooth(p/.30);mat=data['C']*(1-u)+eig*u
-            label=r'$U_Q$: на диагонали остаются λ₁…λ₈'
-        else:
-            u=smooth((p-.55)/.33);mat=eig*(1-u)+mr*u;label=r'$U_Q + H$: диагональ равномерна'
-        ims[0].set_data(mh);ims[1].set_data(mat)
-        for labels,vals in zip(diagonal_labels,[np.diag(mh),np.diag(mat)]):
-            for label_artist,val in zip(labels,vals):label_artist.set_text(f'{val:.2f}')
-        for bars,vals in zip(profiles,[np.diag(mh),np.diag(mat)]):
-            for b,v in zip(bars,vals):b.set_height(v)
-        ratio=np.diag(mat).max()/np.diag(mat).mean()
-        right.set_text(label)
-        leftm.set_text(f'max/mean = 1.72\nVar(Δлогитов) = {metrics["spectral_frozen_error_variance"][0]:.3f}')
-        currentvar=float(np.trace(mat@np.diag([1]+[.15]*7))/8)
-        rightm.set_text(f'max/mean = {ratio:.2f}\nVar(Δлогитов) = {currentvar:.3f}')
-    return sc.render(name,update)
+    from review_animation_scenes_v3 import spectral_scene as render_scene
+    return render_scene(name,data,metrics)
 
 def temporal_scene(name,data,metrics):
-    sc=Scene('KVarN: временные всплески в блоке из 128 токенов','FWHT смешивает каналы. Нормы отдельных токенов при этом сохраняются.')
-    sc.fig.text(.055,.79,'Только Hadamard\nпо каналам',fontsize=20,color=GOLD,weight='bold')
-    sc.fig.text(.55,.79,'Hadamard + Sinkhorn VarN\nблок из 128 токенов',fontsize=20,color=TEAL,weight='bold')
-    xs=np.arange(128);rms=lambda x:np.sqrt(np.mean(x*x,axis=1))
-    rawr=rms(data['xh']);base=np.median(rawr);rawr/=base
-    bars=[];heat=[]
-    cmap=LinearSegmentedColormap.from_list('energy',[BG,'#5c4720',GOLD,'#f6ecc8'])
-    for j in range(2):
-        a=sc.axis([.055+j*.495,.48,.40,.24]);a.set(xlim=(-1,128),ylim=(0,12),yticks=[1,6,12],xticks=[0,64,127])
-        a.axhline(1,color=MUTED,lw=1);a.set_ylabel('RMS / исходная медиана',fontsize=13)
-        bars.append([sc.dyn(b) for b in a.bar(xs,rawr,color=GOLD if j==0 else TEAL,width=.9)])
-        b=sc.axis([.055+j*.495,.21,.40,.17]);b.set(xticks=[],yticks=[])
-        heat.append(sc.dyn(b.imshow(np.log1p(data['xh']**2),aspect='auto',cmap=cmap,vmin=0,vmax=5)))
-    l=sc.txt(.055,.15,size=20,color=GOLD);r=sc.txt(.55,.15,size=20,color=TEAL)
-    status=sc.txt(.55,.43,size=16,color=MUTED)
-    # Pair the sixteen -1 eigenvectors of H32. Rotating each pair through pi
-    # produces a real orthogonal path I -> H, preserving all token norms.
-    wh=hadamard(32)/np.sqrt(32);ev,vec=np.linalg.eigh(wh);negative=np.where(ev<0)[0]
-    def rotated_cache(u):
-        turn=np.eye(32);co,si=np.cos(np.pi*u),np.sin(np.pi*u)
-        for a,b in zip(negative[::2],negative[1::2]):
-            turn[a,a]=turn[b,b]=co;turn[a,b]=-si;turn[b,a]=si
-        return data['raw']@(vec@turn@vec.T)
-    sc.fig.text(.045,.045,'Сравнивается Var ошибки скоров после INT2 + восстановления шкал. Истинные attention-скоры не сглаживаются.',fontsize=12,color=MUTED)
-    def update(p):
-        z=smooth((p-.2)/.65)*(len(data['states'])-1);idx=min(int(z),len(data['states'])-2);u=z-idx
-        y=data['states'][idx]*(1-u)+data['states'][idx+1]*u
-        before=rotated_cache(smooth(p/.18))
-        if p<.20:y=before
-        normalized=rms(y);normalized/=np.median(normalized)
-        for b,v in zip(bars[1],normalized):b.set_height(v)
-        heat[0].set_data(np.log1p(before**2));heat[1].set_data(np.log1p(y**2))
-        status.set_text('FWHT по каналам: нормы сохраняются' if p<.20 else f'Итерация VarN: {min(idx+1,8)} / 8')
-        l.set_text(f'Var(Δскоров) = {metrics["temporal_score_error_variance"][0]:.2f}')
-        val=metrics['temporal_score_error_variance'][0]*(1-smooth((p-.2)/.65))+metrics['temporal_score_error_variance'][1]*smooth((p-.2)/.65)
-        r.set_text(f'Var(Δскоров) = {val:.2f}')
-    return sc.render(name,update)
+    from review_animation_scenes_v3 import temporal_scene as render_scene
+    return render_scene(name,data,metrics)
 
 def pipeline_scene(name,data,metrics):
-    sc=Scene('OSCAR + KVarN + VQ: последовательная композиция','Иллюстрация на T × d блоке. Эффекты и выигрыш связки требуют совместной абляции.')
-    ax=sc.axis([.055,.29,.59,.48]);ax.set(xlabel='Каналы d = 8',ylabel='Токены T = 128',xticks=range(8),yticks=[0,32,64,96,127])
-    cmap=LinearSegmentedColormap.from_list('pipeline',[BG,'#284e48',TEAL,GOLD])
-    image=sc.dyn(ax.imshow(np.log1p(data['p_raw']**2),aspect='auto',cmap=cmap,vmin=0,vmax=5))
-    state=sc.txt(.68,.77,size=23,color=GOLD,weight='bold')
-    obj=sc.txt(.68,.62,size=18)
-    met=sc.txt(.68,.43,size=22,color=TEAL)
-    steps=[]
-    for i,label in enumerate(['1   OSCAR: спектр','2   KVarN: токены','3   VQ: кодбук']):
-        steps.append(sc.txt(.055+i*.30,.18,label,size=18,color=MUTED))
-    sc.fig.text(.045,.075,'Выравнивание важности и дисперсий не гарантирует гауссовость. FWHT не дублируется между этапами.',fontsize=13,color=MUTED)
-    sc.fig.text(.045,.04,'MSE: относительная ошибка восстановленного синтетического блока. 2 бита/координату без метаданных.',fontsize=12,color=MUTED)
-    arrays=[data['p_raw'],data['p_rot'],data['p_bal'],data['pvq']]
-    titles=['1 / 3   OSCAR','2 / 3   KVarN','3 / 3   VQ']
-    objects=['Выравнивает диагональ\nattention-метрики.\nВременные пики остаются.',
-             'Нормализует блок по двум осям.\nАмплитуды хранятся в шкалах.\nТокены не смешиваются.',
-             'Совместный 2D-кодбук.\n16 центроидов\nна пару каналов.\nМинимум MSE в этом примере.']
-    def update(p):
-        z=min(p*3,2.999999);stage=int(z);u=smooth((z-stage-.10)/.70)
-        a=arrays[stage]*(1-u)+arrays[stage+1]*u
-        image.set_data(np.log1p(a*a));state.set_text(titles[stage]);obj.set_text(objects[stage])
-        vals=metrics['pipeline_relative_reconstruction_mse']
-        mse=vals[stage]*(1-u)+vals[stage+1]*u
-        if stage==0:
-            start=np.diag(data['C']).max()/np.diag(data['C']).mean()
-            finish=np.diag(data['mr']).max()/np.diag(data['mr']).mean()
-            met.set_text(f'Важность: max/mean\n{start*(1-u)+finish*u:.2f}')
-        elif stage==1:
-            norms=np.std(data['p_rot'],axis=1);spread=norms.max()/np.median(norms)
-            after=np.std(data['p_bal'],axis=1);finish=after.max()/np.median(after)
-            met.set_text(f'σ токенов: max/median\n{spread*(1-u)+finish*u:.2f}')
-        else:met.set_text(f'MSE восстановления\n{mse:.3f}')
-        for i,t in enumerate(steps):t.set_color(TEAL if i<=stage else MUTED)
-    return sc.render(name,update)
+    from review_animation_scenes_v3 import pipeline_scene as render_scene
+    return render_scene(name,data,metrics)
 
 def render_one(name):
     with np.load(QA/'synthetic_data.npz') as f:data={k:f[k] for k in f.files}

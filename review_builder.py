@@ -2,7 +2,8 @@
 import json
 import hashlib
 from review_layout import *
-QA=ROOT/'review_build'/'v2'
+from review_animations import QA
+from review_media_layout import fullscreen_movie_slide,SCENE_NOTES
 VIDEO_SLIDES={4:'quant_stage1_uniform',5:'quant_stage2_lloydmax',6:'quant_stage3_vq_packing',7:'oscar_spectral_vs_hadamard',8:'kvarn_temporal_scores',10:'pipeline_oscar_kvarn_vq'}
 
 def heading(s,value,y=1.18,size=22):
@@ -10,8 +11,9 @@ def heading(s,value,y=1.18,size=22):
 def body(s,value,y,h=.65,size=16):
     return text(s,value,.55,y,7.25,h,size,space=1)
 def video_slide(title,name,source,notes,aside,aside_size=19):
-    s=slide(title,source,notes);movie(s,name+'.mp4')
-    text(s,aside,8.35,1.50,1.10,1.90,aside_size,TEAL_COLOR,True,space=2)
+    s=slide(title,source,notes)
+    fullscreen_movie_slide(s,prs,ROOT/(name+'.mp4'),len(prs.slides))
+    if len(prs.slides) in SCENE_NOTES:s.notes_slide.notes_text_frame.text=SCENE_NOTES[len(prs.slides)]
     return s
 
 def build():
@@ -68,7 +70,7 @@ def build():
                     pa.font.name='Calibri'
                     for run in pa.runs:run.font.name='Calibri'
     assert len(prs.slides)==14
-    path=ROOT/'OSCAR_KVarN_Technical_Review_RU.pptx';prs.save(path)
+    path=ROOT/'OSCAR_KVarN_Technical_Review_RU_3.pptx';prs.save(path)
     print(f'Saved {path}:14 slides,six embedded one-shot videos')
 
 def add_critique_and_conclusion():
