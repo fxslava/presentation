@@ -1,6 +1,6 @@
 # KV Cache Compression for 1M-Token Agent Workloads on Ascend
 
-**The objective is to run each target model on the available Ascend hardware at its supported context length of up to 1M tokens.** A working vLLM Ascend server comes first. Autonomous agents on edge and mobile platforms also need reliable reasoning and practical response times.
+**The objective is to reduce KV memory use so agents can work reliably with up to 1M tokens on Ascend.** The first deployment is a vLLM Ascend server. DeepSeek-V4-Flash is the most feasible candidate for mobile deployment, although quantizing its already compressed history may impair reasoning. The larger GLM-5.2 cache may offer greater savings at a precision that preserves quality.
 
 **Original targets.** At 1,048,576 tokens, one configuration should achieve **≥4× KV compression**, retain **≥99% of FP16 accuracy on LongBench v2** and increase full-model decode throughput by **≥10%** over FP16.
 
@@ -8,7 +8,7 @@ The approved LM4 approach cannot meet the memory target. The code alone consumes
 
 Beyond the original assignment, the author independently evaluated lattice quantization and built an E8 prototype. On LongBench v1 it matched FP16 on English passage retrieval but lost 2.73 F1 points on multi-hop questions.
 
-**The proposed TurboQuant extension requires one full-time engineer for six months and priority access to Ascend hardware.** E8 VQ could free space for dequantized pages, KVarN could recover quality without offline calibration and FlashKV could speed up decoding by reusing and prefetching pages. Pages 8 and 10 distinguish the proposed LM4 minimum from the research targets.
+**Approval is requested for three new TurboQuant objectives.** The proposal calls for reducing KV memory use with **VQ (E8)**, preserving reasoning quality without offline calibration through **KVarN**, and accelerating decoding by adapting **MFlashKV** for page reuse and prefetching. The work requires one full-time engineer for six months and an 8 × 128 GB Ascend system for GLM-5.2 trials.
 
 ![Proposed KV cache architecture for prefill and sparse decoding](figures/EN/01-system.svg)
 
@@ -76,7 +76,7 @@ After the BF16 prefill trial, the proposed kernel will combine rotation, separat
 
 ## FlashKV for Sparse Decoding
 
-FlashKV would reuse reconstructed pages and predict demand from prior selections or an early run of the target layer’s indexer. It would request only missing pages from that layer, skipping pending reads.
+**FlashKV** is the proposed TurboQuant module adapting **MFlashKV** page reuse to dequantization. It would predict demand from prior selections or an early run of the target layer’s indexer and queue only missing pages not already in flight.
 
 ![NPU execution streams for direct reconstruction, page reuse and predictive prefetching](figures/EN/05-flashkv.svg)
 
@@ -159,9 +159,9 @@ Profiling will isolate graph mode (eager or piecewise) and writer choice on matc
 
 ---
 
-## Deployment on Available Ascend Hardware
+## Model Roles and Hardware Requirements
 
-The author recommends **DeepSeek-V4-Flash for the required server demonstration** and **GLM-5.2 as a secondary objective**. The models would run separately. Each system, Ascend 950PR or 910B, has a planned HBM budget of 8 × 64 GB. A viable deployment must fit both the 512 GB total and the limit on each device.
+The author recommends **DeepSeek-V4-Flash** for the mandatory server demonstration and subsequent mobile deployment with 8 × 64 GB of HBM. **GLM-5.2** offers a complementary test of how much KV memory can be saved while preserving reasoning quality. Each model is evaluated against its own FP16 cache baseline.
 
 ### Memory estimate for one 1M-token request
 
@@ -172,24 +172,25 @@ The author recommends **DeepSeek-V4-Flash for the required server demonstration*
 | Estimated weight size | ≈160 GB on disk | ≈744 GB at 1 byte/weight |
 | Balance from 512 GB after weights | ≈352 GB available | ≈232 GB deficit |
 | Main cache, 16 bits, one copy | 5.41 GiB | 87.75 GiB |
+| Potential savings at 4× compression | 4.06 GiB | 65.81 GiB |
 
-*Planning estimates use decimal GB for capacity and binary GiB for cache tensors. The balance excludes cache, replication, runtime allocations and conversion costs. Checkpoint size is only a proxy for resident weights.*
+*GB are decimal and GiB are binary. File size approximates resident weights. Savings assume compression of the main cache alone. The estimates exclude the index, replication, runtime buffers and format conversion.*
 
-**DeepSeek-V4-Flash.** The first trial retains the original weights described in the [model card](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash) and [file listing](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/tree/main). The [configuration](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/main/inference/config.json) and [reference code](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/main/inference/model.py) specify 43 local windows of 128 tokens and 512 coordinates per cached vector. Native history compression is 4:1 in 21 layers and 128:1 in 20 layers. At the same precision the indexer adds 1.31 GiB.
+**DeepSeek-V4-Flash.** The [published model](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash) may fit with its [original weights](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/tree/main). The [configuration](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/main/inference/config.json) and [reference code](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/main/inference/model.py) specify 43 local windows of 128 tokens and 512 coordinates per vector. The model already compresses history by 4:1 in 21 layers and 128:1 in 20 layers. Further quantization carries a substantial risk of losing information needed for retrieval and reasoning.
 
-**Risk to the memory target.** If the index counts towards the KV budget, 4× compression would reduce the 6.72 GiB allowance to 1.68 GiB. Even an ideal two-bit main cache plus the unchanged indexer would occupy 1.99 GiB before overhead. The first audit will measure index storage and replication on Ascend and test retrieval quality if the index also needs compression.
+**Index sensitivity.** With a 16-bit index of 1.31 GiB, the total is 6.72 GiB. The 4× target allows 1.68 GiB. Even an ideal two-bit main cache with the original index would occupy 1.99 GiB. Separate trials will measure index storage and test how quantizing it affects page selection and answer quality.
 
-**GLM-5.2.** The [published model](https://huggingface.co/zai-org/GLM-5.2) lists 753B parameters, implying a 241 GB weight deficit under the same assumption. The [architecture](https://huggingface.co/zai-org/GLM-5.2/blob/main/config.json) uses 78 layers. The cache estimate assumes 512 latent and 64 rotary coordinates per token per layer, excluding the indexer. The 128-coordinate index head is distinct from the example on page 6.
+**GLM-5.2.** For the [78-layer architecture](https://huggingface.co/zai-org/GLM-5.2/blob/main/config.json), the estimate includes 512 latent and 64 rotary coordinates per token per layer. The larger cache could yield substantial savings at higher precision. Paired LongBench v2 and agent trials will test whether this makes it easier to save memory without degrading reasoning quality.
 
-**Expert offloading.** KV compression alone cannot close the GLM weight deficit. With sufficient host RAM, separate pools could keep frequently used experts in HBM and the rest in RAM without permanent duplication. SSD backing is permissible. A new offloading subsystem falls outside the six-month plan.
+**Required GLM test system.** Full trials without expert offloading require access to **8 nodes with 128 GB of HBM each**. With 1,024 GB in total, the W8A8 estimate leaves 280 GB after weights, or 271 GB using the [published count of 753 billion parameters](https://huggingface.co/zai-org/GLM-5.2). Peak HBM per node and sustained generation speed still require measurement.
 
-**Deployment evidence.** For DeepSeek, the estimate alone does not establish a memory bottleneck. Trials will measure peak HBM per device, host memory, transfer volume and sustained generation speed. Weights, page pools, scratch space and shared allocations count once.
+**Expert offloading.** With 8 × 64 GB, the published parameter count implies a 241 GB weight deficit. Without further weight compression, GLM requires expert offloading. The author’s scope covers context processing only. A separate study would evaluate nonoverlapping expert pools in HBM and RAM, optional SSD storage, traffic and decode latency.
 
 ---
 
-## Delivery Plan and Decision Requested
+## Proposed Project Objectives and Delivery Plan
 
-**Approval is requested to extend the existing LM4 work to E8 VQ, KVarN and FlashKV.** The author of the E8 prototype would be the sole engineer, with 100% allocation for six months and priority access to Ascend 950PR and 910B systems. No hardware purchases are requested.
+**The three new objectives require approval beyond the existing LM4 scope.** The author would work full time (100%) for six months with priority access to Ascend 950PR and 910B systems. **Full GLM-5.2 trials require an 8 × 128 GB HBM system.**
 
 ### Proposed 2027 schedule
 
@@ -197,14 +198,14 @@ The author recommends **DeepSeek-V4-Flash for the required server demonstration*
 |---|---|---|
 | End of February | Completion of the approved Ascend 910B port | Correctness checks and reproducible LM4 runs on 910B and 950PR |
 | End of March | Resolution of the prefill regression | Prefill throughput at least equal to FP16, paired TTFT and peak memory results |
-| April–June | First integrated build within three months of the verified prefill fix | E8 and KVarN with FlashKV page reuse, without prediction |
-| July–September | Agent evaluation, predictive prefetching and kernel optimization | DeepSeek-V4-Flash server trial at 1M, full-model metrics and upstream merge status |
+| April–June | First integrated build within three months of the verified prefill fix | VQ (E8), KVarN and the FlashKV module based on MFlashKV, with page reuse only |
+| July–September | Agent evaluation, predictive prefetching and kernel optimization | DeepSeek-V4-Flash at 1M, GLM-5.2 trials if the system is available, and upstream merge status |
 
 *The first quarter covers existing commitments. The proposed six-month extension assumes that prefill throughput recovers by the end of March.*
 
 ### Validation and fallback options
 
-The first deployment is a vLLM Ascend server capable of sustained generation and tool use. Local multi-agent execution on edge and mobile systems is a subsequent use case. Paired trials fix model weights, parallelism, batch size, context and offload policy. FP16 refers to the cache.
+The vLLM Ascend server will support sustained generation and tool use before local multi-agent deployment. Once the GLM-5.2 system is available, paired trials will compare FP16 and compressed caches with identical weights, parallelism, batch size and context, with all experts resident in HBM.
 
 **Quality and speed.** The first quality trial uses the original BF16 keys and values for fresh prefill. If two-bit E8 with KVarN falls short, three-bit E8 is the preferred fallback. OSCAR remains an option. If ideal prefetching misses the speed target, profiling will guide further work on prediction.
 
@@ -212,7 +213,7 @@ The first deployment is a vLLM Ascend server capable of sustained generation and
 
 The first pull requests to [vLLM Ascend](https://github.com/vllm-project/vllm-ascend) will cover LM4 and a draft E8 path. Accuracy fixes follow, then speed improvements. Deliverables include native kernels, tests, launch configurations and reproducible benchmarks. **Completion requires upstream acceptance and merge of all changes into the main branch.** Review timing depends on the maintainers.
 
-**Recommendation.** The author recommends staged approval of E8, KVarN and FlashKV, including staffing and hardware access. Beyond the LM4 minimum on page 8, the joint research targets are ≥4× compression, ≥99% LongBench v2 accuracy retention and ≥10% higher decode throughput, with comparable agent task completion.
+**Decision requested.** The author recommends approving three new TurboQuant objectives — implementation of VQ (E8), integration of KVarN and adaptation of MFlashKV. The original targets remain ≥4× compression, ≥99% LongBench v2 accuracy retention and ≥10% higher decode throughput in one configuration, with comparable agent task completion. Page 8 defines the separate LM4 minimum.
 
 ---
 
@@ -294,9 +295,9 @@ E8 results cover 18 of 21 subsets. The baseline uses FP16 with ACLGraph. Scores 
 
 **Sparse attention and top-k.** The indexer selects the k highest-scoring positions or blocks. Only the selected data contribute to attention.
 
-**FlashKV.** The proposed system reuses dequantized pages and prepares likely pages in advance. The indexer selects the final set.
+**FlashKV.** Proposed TurboQuant module adapting MFlashKV page reuse to dequantization. It prepares likely pages in advance. The indexer makes the final selection.
 
-**[MSA2](https://arxiv.org/abs/2612.07395) and [MFlashKV](https://arxiv.org/abs/2612.09588).** MiniMax Sparse Attention 2 describes early block selection. MFlashKV applies it to retrieval from storage.
+**[MSA2](https://arxiv.org/abs/2612.07395) and [MFlashKV](https://arxiv.org/abs/2612.09588).** MiniMax Sparse Attention 2 describes early block selection. MFlashKV manages block reuse in HBM and retrieval from SSDs.
 
 **SWA (Sliding Window Attention).** Attention over recent tokens. The swa_sink_prefill mode also retains access to the first prompt tokens.
 

@@ -18,6 +18,7 @@ BANDS = [
     (2, 4, 9, 414, 780, 12.52, 17.28),
     (3, 4, 5, 449, 534, 12.52, 17.28),
     (3, 6, 7, 575, 655, 12.52, 17.28),
+    (4, 1, 2, 108, 178, 12.52, 16.9),
     (5, 1, 2, 108, 190, 12.52, 17.28),
     (5, 6, 8, 607, 780, 12.52, 17.28),
     (7, 1, 2, 102, 171, 11.1, 15.2),
@@ -57,6 +58,9 @@ def publish():
         stream, = page.get_contents()
         data = doc.xref_stream(stream)
         assert data.count(old) == 1
+        footer = b"ENGINEERING PROPOSAL     /     E8 VQ  +  KVarN  +  FlashKV"
+        assert data.count(footer) == 1
+        data = data.replace(footer, rb"ENGINEERING PROPOSAL     /     VQ \(E8\)  +  KVarN  +  MFlashKV")
         if i == 2:
             # Three-bit L24 phase error, from the original four-length sweep.
             assert data.count(b"(4.60\\003)") == 1

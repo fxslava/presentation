@@ -66,12 +66,12 @@ def render(pages,ru):
         if ru:
             label(margin,806,"ASCEND    /    ИССЛЕДОВАНИЕ KV-КЭША",TEAL)
             label(393,806,"10     ПЛАН РАБОТ" if schedule else "09     ЦЕЛЕВЫЕ МОДЕЛИ")
-            label(margin,26,"ТЕХНИЧЕСКОЕ ПРЕДЛОЖЕНИЕ     /     TURBOQUANT  /  E8  +  KVarN  +  FLASHKV")
+            label(margin,26,"ТЕХНИЧЕСКОЕ ПРЕДЛОЖЕНИЕ     /     TURBOQUANT  /  VQ (E8)  +  KVarN  +  MFlashKV")
             label(514,26,f"{number}  /  12",TEAL)
         else:
             label(margin,808,"ASCEND    /    KV CACHE",TEAL)
             label(550,808,"10    /    DELIVERY PLAN" if schedule else "09    /    TARGET MODELS",right=True)
-            label(margin,26,"ENGINEERING PROPOSAL     /     E8 VQ  +  KVarN  +  FlashKV",size=8.8)
+            label(margin,26,"ENGINEERING PROPOSAL     /     VQ (E8)  +  KVarN  +  MFlashKV",size=8.8)
             label(550,26,f"{number}   /   12",TEAL,right=True)
         title,*blocks=src.strip().split("\n\n")
         title=title.removeprefix("## ")

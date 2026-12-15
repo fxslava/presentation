@@ -26,6 +26,7 @@ def check(lang):
  assert any(item.get('page')==11 for item in pdf[0].get_links())
  assert any(item.get('page')==10 for item in pdf[2].get_links())
  assert all(re.search(rf'{i} +/ +12',p.get_text('blocks')[1][4]) for i,p in enumerate(pdf,1))
+ assert all("VQ (E8)  +  KVarN  +  MFlashKV" in p.get_text("blocks")[1][4] for p in pdf)
  if lang=='RU':
   assert all('ИССЛЕДОВАНИЕ' in p.get_text() for p in pdf)
  else:

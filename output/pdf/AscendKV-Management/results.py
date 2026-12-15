@@ -78,8 +78,8 @@ def render(rows, lang, appendix=False):
         doc.line(margin, 43 if ru else 44, 595-margin, 43 if ru else 44)
         label(margin, 806 if ru else 808, tr("ASCEND    /    KV CACHE","ASCEND    /    ИССЛЕДОВАНИЕ KV-КЭША"),TEAL,True,9)
         label(549 if not ru else 393,806 if ru else 808,tr("11    /    TASK QUALITY","11     КАЧЕСТВО ОТВЕТОВ"),MUTED,True,9,right=not ru)
-        label(margin,26,tr("ENGINEERING PROPOSAL     /     E8 VQ  +  KVarN  +  FlashKV",
-                           "ТЕХНИЧЕСКОЕ ПРЕДЛОЖЕНИЕ     /     TURBOQUANT  /  E8  +  KVarN  +  FLASHKV"),MUTED,True,9 if ru else 8.8)
+        label(margin,26,tr("ENGINEERING PROPOSAL     /     VQ (E8)  +  KVarN  +  MFlashKV",
+                           "ТЕХНИЧЕСКОЕ ПРЕДЛОЖЕНИЕ     /     TURBOQUANT  /  VQ (E8)  +  KVarN  +  MFlashKV"),MUTED,True,9 if ru else 8.8)
         label(514 if ru else 512.5,26,tr("11   /   12","11  /  12"),TEAL,True,9)
         label(margin,752,title,NAVY,True,22 if ru else 23)
     else:

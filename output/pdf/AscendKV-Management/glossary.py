@@ -53,12 +53,12 @@ def render(markdown, ru):
     if ru:
         label(margin,806,"ASCEND    /    ИССЛЕДОВАНИЕ KV-КЭША",TEAL)
         label(393,806,"12     ГЛОССАРИЙ")
-        label(margin,26,"ТЕХНИЧЕСКОЕ ПРЕДЛОЖЕНИЕ     /     TURBOQUANT  /  E8  +  KVarN  +  FLASHKV")
+        label(margin,26,"ТЕХНИЧЕСКОЕ ПРЕДЛОЖЕНИЕ     /     TURBOQUANT  /  VQ (E8)  +  KVarN  +  MFlashKV")
         label(514,26,"12  /  12",TEAL)
     else:
         label(margin,808,"ASCEND    /    KV CACHE",TEAL)
         label(550,808,"12    /    GLOSSARY",right=True)
-        label(margin,26,"ENGINEERING PROPOSAL     /     E8 VQ  +  KVarN  +  FlashKV",size=8.8)
+        label(margin,26,"ENGINEERING PROPOSAL     /     VQ (E8)  +  KVarN  +  MFlashKV",size=8.8)
         label(550,26,"12   /   12",TEAL,right=True)
     label(margin,752,title,INK,23)
     gap = 22

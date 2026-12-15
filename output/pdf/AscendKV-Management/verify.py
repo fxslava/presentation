@@ -51,14 +51,19 @@ gib=2**30
 main=(43*128+21*tokens//4+20*tokens//128)*512*2/gib
 index=21*tokens//4*128*2/gib
 glm=tokens*78*(512+64)*2/gib
-sizes=[main,index,main+index,(main+index)/4,main/8+index,glm]
-assert [round(x,2) for x in sizes]==[5.41,1.31,6.72,1.68,1.99,87.75]
+sizes=[main,index,main+index,(main+index)/4,main/8+index,glm,main*0.75,glm*0.75]
+assert [round(x,2) for x in sizes]==[5.41,1.31,6.72,1.68,1.99,87.75,4.06,65.81]
 assert [8*64-w for w in [160,744,753]]==[352,-232,-241]
+assert [8*128-w for w in [744,753]]==[280,271]
 for lang in ['EN','RU']:
  pages=Path(f'Proposal-{lang}.md').read_text(encoding='utf8').split('\n---\n')
  sizing=pages[8].replace(',','.')
  for size in sizes:
   assert f'{size:.2f}' in sizing, (lang,size)
- assert all(str(n) in sizing for n in [352,232,241])
+ assert all(str(n) in sizing for n in [352,232,241,280,271])
+ assert ('1,024' if lang=='EN' else '1 024') in pages[8]
+ assert all(term in pages[i] for i in [0,9] for term in ('VQ (E8)','KVarN','MFlashKV'))
+ assert '8 × 64' in pages[8] and all('8 × 128' in pages[i] for i in [0,9])
+ assert all(term in pages[i] for i in [0,8,9] for term in ('GLM-5.2','DeepSeek-V4-Flash'))
  assert all(term in pages[9] for term in ('2027','910B','950PR','DeepSeek-V4-Flash','KVarN','FlashKV','LM4','E8'))
 print('Checked retrieval, multi-hop QA, English QA means, timing, budgets and deployment estimates.')
