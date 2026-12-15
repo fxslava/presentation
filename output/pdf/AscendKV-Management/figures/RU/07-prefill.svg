@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440"><rect width="960" height="440" fill="#FFFFFF" />
+<text x="0" y="23" font-family="Arial" font-size="18" fill="#516577" font-weight="bold" text-anchor="start">PREFILL БЕЗ ИСТОРИИ · LM4</text>
+<text x="958" y="23" font-family="Arial" font-size="19" fill="#516577" font-weight="normal" text-anchor="end">Схема без масштаба времени</text>
+<line x1="150" x2="951" y1="44" y2="44" stroke="#516577" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="951" x2="942.474754779405" y1="44" y2="38.77312771069341" stroke="#516577" stroke-width="3" stroke-dasharray="none" />
+<line x1="951" x2="942.474754779405" y1="44" y2="49.22687228930659" stroke="#516577" stroke-width="3" stroke-dasharray="none" />
+<text x="0" y="89" font-family="Arial" font-size="22" fill="#162D43" font-weight="bold" text-anchor="start">A   Немедленная запись</text>
+<text x="955" y="89" font-family="Arial" font-size="19" fill="#516577" font-weight="normal" text-anchor="end">Один поток</text>
+<text x="0" y="124" font-family="Arial" font-size="19" fill="#516577" font-weight="bold" text-anchor="start">Модель</text>
+<text x="0" y="168" font-family="Arial" font-size="19" fill="#516577" font-weight="bold" text-anchor="start">Поток KV</text>
+<rect x="150" y="99" width="100" height="37" fill="#265FA8" />
+<text x="200.0" y="124" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">K/V</text>
+<rect x="254" y="99" width="203" height="37" fill="#00796E" />
+<text x="355.5" y="124" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Сжатие и запись</text>
+<rect x="461" y="99" width="344" height="37" fill="#EDF3FA" />
+<text x="633.0" y="124" font-family="Arial" font-size="19" fill="#162D43" font-weight="bold" text-anchor="middle">Внимание и следующие слои</text>
+<text x="155" y="169" font-family="Arial" font-size="19" fill="#516577" font-weight="normal" text-anchor="start">Простой</text>
+<rect x="810" y="99" width="141" height="37" fill="#162D43" />
+<text x="880.5" y="124" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Чтение</text>
+<line x1="0" x2="960" y1="192" y2="192" stroke="#CFDCE4" stroke-width="2" stroke-dasharray="none" />
+<text x="0" y="215" font-family="Arial" font-size="22" fill="#162D43" font-weight="bold" text-anchor="start">B   Отложенная запись</text>
+<text x="955" y="215" font-family="Arial" font-size="19" fill="#516577" font-weight="normal" text-anchor="end">Готовность до первого чтения</text>
+<text x="0" y="250" font-family="Arial" font-size="19" fill="#516577" font-weight="bold" text-anchor="start">Модель</text>
+<text x="0" y="294" font-family="Arial" font-size="19" fill="#516577" font-weight="bold" text-anchor="start">Поток KV</text>
+<rect x="150" y="225" width="100" height="37" fill="#265FA8" />
+<text x="200.0" y="250" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">K/V</text>
+<rect x="254" y="225" width="344" height="37" fill="#EDF3FA" />
+<text x="426.0" y="250" font-family="Arial" font-size="19" fill="#162D43" font-weight="bold" text-anchor="middle">Внимание и следующие слои</text>
+<line x1="251" x2="251" y1="257" y2="274" stroke="#265FA8" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="251" x2="256.2268722893066" y1="274" y2="265.4747547794049" stroke="#265FA8" stroke-width="3" stroke-dasharray="none" />
+<line x1="251" x2="245.77312771069342" y1="274" y2="265.4747547794049" stroke="#265FA8" stroke-width="3" stroke-dasharray="none" />
+<rect x="254" y="270" width="249" height="37" fill="#00796E" />
+<text x="378.5" y="295" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Сжатие и запись</text>
+<line x1="503" x2="600" y1="289" y2="289" stroke="#00796E" stroke-width="2" stroke-dasharray="none" />
+<line x1="600" x2="600" y1="289" y2="258" stroke="#00796E" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="600" x2="594.7731277106934" y1="258" y2="266.5252452205951" stroke="#00796E" stroke-width="3" stroke-dasharray="none" />
+<line x1="600" x2="605.2268722893066" y1="258" y2="266.5252452205951" stroke="#00796E" stroke-width="3" stroke-dasharray="none" />
+<rect x="603" y="225" width="141" height="37" fill="#162D43" />
+<text x="673.5" y="250" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Чтение</text>
+<line x1="0" x2="960" y1="318" y2="318" stroke="#CFDCE4" stroke-width="2" stroke-dasharray="none" />
+<text x="0" y="341" font-family="Arial" font-size="22" fill="#162D43" font-weight="bold" text-anchor="start">C   Частичное перекрытие</text>
+<text x="955" y="341" font-family="Arial" font-size="19" fill="#516577" font-weight="normal" text-anchor="end">Конкуренция за ядра и HBM</text>
+<text x="0" y="376" font-family="Arial" font-size="19" fill="#516577" font-weight="bold" text-anchor="start">Модель</text>
+<text x="0" y="420" font-family="Arial" font-size="19" fill="#516577" font-weight="bold" text-anchor="start">Поток KV</text>
+<rect x="150" y="351" width="100" height="37" fill="#265FA8" />
+<text x="200.0" y="376" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">K/V</text>
+<rect x="254" y="351" width="400" height="37" fill="#EDF3FA" />
+<text x="454.0" y="376" font-family="Arial" font-size="19" fill="#162D43" font-weight="bold" text-anchor="middle">Внимание и следующие слои</text>
+<rect x="658" y="351" width="147" height="37" fill="#FFF0DF" />
+<text x="731.5" y="376" font-family="Arial" font-size="19" fill="#AA510B" font-weight="bold" text-anchor="middle">Пауза</text>
+<line x1="251" x2="251" y1="383" y2="400" stroke="#265FA8" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="251" x2="256.2268722893066" y1="400" y2="391.4747547794049" stroke="#265FA8" stroke-width="3" stroke-dasharray="none" />
+<line x1="251" x2="245.77312771069342" y1="400" y2="391.4747547794049" stroke="#265FA8" stroke-width="3" stroke-dasharray="none" />
+<rect x="254" y="396" width="551" height="37" fill="#00796E" />
+<text x="529.5" y="421" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Сжатие и запись</text>
+<line x1="807" x2="807" y1="415" y2="384" stroke="#00796E" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="807" x2="801.7731277106934" y1="384" y2="392.5252452205951" stroke="#00796E" stroke-width="3" stroke-dasharray="none" />
+<line x1="807" x2="812.2268722893066" y1="384" y2="392.5252452205951" stroke="#00796E" stroke-width="3" stroke-dasharray="none" />
+<rect x="810" y="351" width="141" height="37" fill="#162D43" />
+<text x="880.5" y="376" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Чтение</text></svg>

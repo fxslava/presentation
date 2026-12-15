@@ -1,0 +1,30 @@
+from pathlib import Path
+import json,re,math
+from statistics import mean
+D=json.loads(Path('data.json').read_text(encoding='utf8'))
+rows=Path('report-rows.txt').read_text(encoding='utf8').splitlines()
+def nums(s):return [float(x) for x in re.findall(r'\d+\.?\d*',s.replace(',',''))]
+def row(name):return next(l for l in rows if name in l).split('|')[1:-1]
+r=[]
+for line in rows:
+ c=line.split('|')[1:-1]
+ if 'Gosset' in line or 'Leech' in line or 'Scalar (Lloyd' in line:
+  b=int(nums(c[0])[0])
+  r.append([('LM'+str(b) if 'Scalar' in line else 'E8' if 'Gosset' in line else 'L24'),b,100*nums(c[5])[0],*[nums(x)[0] for x in c[6:9]],*nums(c[4])])
+assert r==D['retrieval'] and len(r)==9
+for a in D['qa']:
+ c=row(a[0].lower())
+ assert [nums(x)[0] for x in c[3:7]]==[200]+a[1:]
+for i in [1,2]:
+ assert round(mean([a[i] for a in D['qa']]+nums(row('multifieldqa_en')[3+i])),2)==61.74
+for name,p,lo,hi,m in D['budget']['formats']:
+ k=r[6] if m==1 else r[1]
+ assert [p,lo,hi]==[(k[i]+r[1][i])/2 for i in [1,6,7]]
+tq,base=[nums(x)[0] for x in row('Qwen3.5-9B')[4:6]]
+assert round(base/tq,2)==1.16
+tq,base=[nums(x)[0] for x in row('640.00 MiB')[2:4]]
+assert tq>base and round(tq/base,2)==1
+tq,base=[nums(x)[0] for x in row('TTFT (Average')[1:3]]
+assert round(tq/base,1)==47.1
+assert [nums(x)[0] for x in row('TPOT (Average')[1:3]]==[24.4,24.3]
+print('Checked all retrieval and multi-hop rows, English QA means, budget inputs and timing comparisons.')

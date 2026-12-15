@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="619" viewBox="0 0 960 619"><rect width="960" height="619" fill="#FFFFFF" />
+<text x="0" y="23" font-family="Arial" font-size="18" fill="#516577" font-weight="bold" text-anchor="start">СХЕМА РАБОТЫ NPU</text>
+<text x="956" y="23" font-family="Arial" font-size="19" fill="#516577" font-weight="normal" text-anchor="end">Порядок операций без масштаба времени</text>
+<line x1="150" x2="954" y1="47" y2="47" stroke="#516577" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="954" x2="945.474754779405" y1="47" y2="41.77312771069341" stroke="#516577" stroke-width="3" stroke-dasharray="none" />
+<line x1="954" x2="945.474754779405" y1="47" y2="52.22687228930659" stroke="#516577" stroke-width="3" stroke-dasharray="none" />
+<text x="0" y="90" font-family="Arial" font-size="23" fill="#162D43" font-weight="bold" text-anchor="start">01   Прямая распаковка</text>
+<text x="957" y="90" font-family="Arial" font-size="19" fill="#516577" font-weight="normal" text-anchor="end">Пустой пул страниц</text>
+<text x="0" y="134" font-family="Arial" font-size="19" fill="#516577" font-weight="bold" text-anchor="start">Модель</text>
+<text x="0" y="182" font-family="Arial" font-size="18" fill="#516577" font-weight="bold" text-anchor="start">Распаковка</text>
+<rect x="150" y="108" width="223" height="37" fill="#F2F5F7" />
+<text x="261.5" y="133" font-family="Arial" font-size="19" fill="#162D43" font-weight="bold" text-anchor="middle">Слои n−2, n−1</text>
+<rect x="376" y="108" width="123" height="37" fill="#265FA8" />
+<text x="437.5" y="133" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Top-k</text>
+<rect x="502" y="108" width="303" height="37" fill="#FFF0DF" />
+<text x="653.5" y="133" font-family="Arial" font-size="19" fill="#AA510B" font-weight="bold" text-anchor="middle">Пауза</text>
+<rect x="808" y="108" width="145" height="37" fill="#162D43" />
+<text x="880.5" y="133" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Внимание</text>
+<text x="157" y="182" font-family="Arial" font-size="19" fill="#516577" font-weight="normal" text-anchor="start">Ожидание выбора</text>
+<rect x="502" y="156" width="303" height="37" fill="#00796E" />
+<text x="653.5" y="181" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">A, B, C, D</text>
+<line x1="500" x2="500" y1="141" y2="157" stroke="#265FA8" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="500" x2="505.2268722893066" y1="157" y2="148.47475477940495" stroke="#265FA8" stroke-width="3" stroke-dasharray="none" />
+<line x1="500" x2="494.7731277106934" y1="157" y2="148.47475477940495" stroke="#265FA8" stroke-width="3" stroke-dasharray="none" />
+<line x1="806" x2="806" y1="158" y2="144" stroke="#162D43" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="806" x2="800.7731277106934" y1="144" y2="152.52524522059505" stroke="#162D43" stroke-width="3" stroke-dasharray="none" />
+<line x1="806" x2="811.2268722893066" y1="144" y2="152.52524522059505" stroke="#162D43" stroke-width="3" stroke-dasharray="none" />
+<text x="151" y="222" font-family="Arial" font-size="19" fill="#516577" font-weight="normal" text-anchor="start">Восстановление A–D начинается после окончательного выбора.</text>
+<line x1="0" x2="960" y1="243" y2="243" stroke="#CFDCE4" stroke-width="2" stroke-dasharray="none" />
+<text x="0" y="272" font-family="Arial" font-size="23" fill="#162D43" font-weight="bold" text-anchor="start">02   Повторное использование</text>
+<text x="957" y="272" font-family="Arial" font-size="19" fill="#516577" font-weight="normal" text-anchor="end">A и B уже в памяти</text>
+<text x="0" y="316" font-family="Arial" font-size="19" fill="#516577" font-weight="bold" text-anchor="start">Модель</text>
+<text x="0" y="364" font-family="Arial" font-size="18" fill="#516577" font-weight="bold" text-anchor="start">Распаковка</text>
+<rect x="150" y="290" width="223" height="37" fill="#F2F5F7" />
+<text x="261.5" y="315" font-family="Arial" font-size="19" fill="#162D43" font-weight="bold" text-anchor="middle">Слои n−2, n−1</text>
+<rect x="376" y="290" width="123" height="37" fill="#265FA8" />
+<text x="437.5" y="315" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Top-k</text>
+<rect x="502" y="290" width="192" height="37" fill="#FFF0DF" />
+<text x="598.0" y="315" font-family="Arial" font-size="19" fill="#AA510B" font-weight="bold" text-anchor="middle">Пауза</text>
+<rect x="697" y="290" width="145" height="37" fill="#162D43" />
+<text x="769.5" y="315" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Внимание</text>
+<rect x="261" y="338" width="220" height="37" fill="#FFF0DF" />
+<text x="371.0" y="363" font-family="Arial" font-size="19" fill="#AA510B" font-weight="bold" text-anchor="middle">A и B готовы</text>
+<rect x="502" y="338" width="192" height="37" fill="#00796E" />
+<text x="598.0" y="363" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">C, D</text>
+<line x1="500" x2="500" y1="323" y2="339" stroke="#265FA8" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="500" x2="505.2268722893066" y1="339" y2="330.4747547794049" stroke="#265FA8" stroke-width="3" stroke-dasharray="none" />
+<line x1="500" x2="494.7731277106934" y1="339" y2="330.4747547794049" stroke="#265FA8" stroke-width="3" stroke-dasharray="none" />
+<line x1="695" x2="695" y1="340" y2="326" stroke="#162D43" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="695" x2="689.7731277106934" y1="326" y2="334.5252452205951" stroke="#162D43" stroke-width="3" stroke-dasharray="none" />
+<line x1="695" x2="700.2268722893066" y1="326" y2="334.5252452205951" stroke="#162D43" stroke-width="3" stroke-dasharray="none" />
+<text x="151" y="404" font-family="Arial" font-size="19" fill="#516577" font-weight="normal" text-anchor="start">При повторном использовании A и B требуется восстановить только C и D.</text>
+<line x1="0" x2="960" y1="425" y2="425" stroke="#CFDCE4" stroke-width="2" stroke-dasharray="none" />
+<text x="0" y="454" font-family="Arial" font-size="23" fill="#162D43" font-weight="bold" text-anchor="start">03   Прогноз на два слоя вперёд</text>
+<text x="957" y="454" font-family="Arial" font-size="19" fill="#516577" font-weight="normal" text-anchor="end">A и B в пуле · C предсказана · D пропущена</text>
+<text x="0" y="498" font-family="Arial" font-size="19" fill="#516577" font-weight="bold" text-anchor="start">Модель</text>
+<text x="0" y="546" font-family="Arial" font-size="18" fill="#516577" font-weight="bold" text-anchor="start">Распаковка</text>
+<rect x="150" y="472" width="223" height="37" fill="#F2F5F7" />
+<text x="261.5" y="497" font-family="Arial" font-size="19" fill="#162D43" font-weight="bold" text-anchor="middle">Слои n−2, n−1</text>
+<rect x="376" y="472" width="123" height="37" fill="#265FA8" />
+<text x="437.5" y="497" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Top-k</text>
+<rect x="502" y="472" width="111" height="37" fill="#FFF0DF" />
+<text x="557.5" y="497" font-family="Arial" font-size="19" fill="#AA510B" font-weight="bold" text-anchor="middle">Пауза</text>
+<rect x="616" y="472" width="145" height="37" fill="#162D43" />
+<text x="688.5" y="497" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Внимание</text>
+<rect x="150" y="520" width="108" height="37" fill="#AA510B" />
+<text x="204.0" y="545" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Прогноз</text>
+<rect x="261" y="520" width="124" height="37" fill="#00796E" />
+<text x="323.0" y="545" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">C готова</text>
+<rect x="388" y="520" width="109" height="37" fill="#F2F5F7" />
+<text x="442.5" y="545" font-family="Arial" font-size="19" fill="#516577" font-weight="bold" text-anchor="middle">X не нужна</text>
+<rect x="502" y="520" width="111" height="37" fill="#00796E" />
+<text x="557.5" y="545" font-family="Arial" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">D</text>
+<line x1="500" x2="500" y1="505" y2="521" stroke="#265FA8" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="500" x2="505.2268722893066" y1="521" y2="512.474754779405" stroke="#265FA8" stroke-width="3" stroke-dasharray="none" />
+<line x1="500" x2="494.7731277106934" y1="521" y2="512.474754779405" stroke="#265FA8" stroke-width="3" stroke-dasharray="none" />
+<line x1="614" x2="614" y1="522" y2="508" stroke="#162D43" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="614" x2="608.7731277106934" y1="508" y2="516.525245220595" stroke="#162D43" stroke-width="3" stroke-dasharray="none" />
+<line x1="614" x2="619.2268722893066" y1="508" y2="516.525245220595" stroke="#162D43" stroke-width="3" stroke-dasharray="none" />
+<text x="151" y="586" font-family="Arial" font-size="19" fill="#516577" font-weight="normal" text-anchor="start">После выбора top-k вычисление внимания задерживается до готовности D.</text>
+<line x1="0" x2="960" y1="607" y2="607" stroke="#CFDCE4" stroke-width="2" stroke-dasharray="none" /></svg>

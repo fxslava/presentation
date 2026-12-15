@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="446" viewBox="0 0 960 446"><rect width="960" height="446" fill="#FFFFFF" />
+<text x="0" y="22" font-family="Arial" font-size="18" fill="#516577" font-weight="bold" text-anchor="start">PREFILL  /  НОВЫЕ ДАННЫЕ</text>
+<text x="957" y="22" font-family="Arial" font-size="19" fill="#00796E" font-weight="bold" text-anchor="end">Сжатая история остаётся в памяти</text>
+<rect x="0" y="41" width="256" height="83" fill="#EDF3FA" />
+<rect x="0" y="41" width="256" height="4" fill="#265FA8" />
+<text x="128.0" y="76" font-family="Arial" font-size="23" fill="#265FA8" font-weight="bold" text-anchor="middle">TurboQuant</text>
+<text x="128.0" y="105" font-family="Arial" font-size="19" fill="#162D43" font-weight="normal" text-anchor="middle">Поворот K и V</text>
+<rect x="310" y="41" width="313" height="83" fill="#E3F4EF" />
+<rect x="310" y="41" width="313" height="4" fill="#00796E" />
+<text x="466.5" y="76" font-family="Arial" font-size="23" fill="#00796E" font-weight="bold" text-anchor="middle">Кодирование K и V</text>
+<text x="466.5" y="105" font-family="Arial" font-size="19" fill="#162D43" font-weight="normal" text-anchor="middle">Ключи LM4 или E8 · значения E8</text>
+<rect x="677" y="41" width="283" height="83" fill="#E3F4EF" />
+<rect x="677" y="41" width="283" height="4" fill="#00796E" />
+<text x="818.5" y="76" font-family="Arial" font-size="23" fill="#00796E" font-weight="bold" text-anchor="middle">Страничный KV-кэш</text>
+<text x="818.5" y="105" font-family="Arial" font-size="19" fill="#162D43" font-weight="normal" text-anchor="middle">Коды и масштабы в HBM</text>
+<line x1="256" x2="307" y1="83" y2="83" stroke="#516577" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="307" x2="298.4747547794049" y1="83" y2="77.7731277106934" stroke="#516577" stroke-width="3" stroke-dasharray="none" />
+<line x1="307" x2="298.4747547794049" y1="83" y2="88.2268722893066" stroke="#516577" stroke-width="3" stroke-dasharray="none" />
+<line x1="623" x2="674" y1="83" y2="83" stroke="#516577" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="674" x2="665.474754779405" y1="83" y2="77.7731277106934" stroke="#516577" stroke-width="3" stroke-dasharray="none" />
+<line x1="674" x2="665.474754779405" y1="83" y2="88.2268722893066" stroke="#516577" stroke-width="3" stroke-dasharray="none" />
+<line x1="819" x2="819" y1="124" y2="205" stroke="#00796E" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="819" x2="824.2268722893066" y1="205" y2="196.47475477940495" stroke="#00796E" stroke-width="3" stroke-dasharray="none" />
+<line x1="819" x2="813.7731277106934" y1="205" y2="196.47475477940495" stroke="#00796E" stroke-width="3" stroke-dasharray="none" />
+<text x="0" y="182" font-family="Arial" font-size="18" fill="#516577" font-weight="bold" text-anchor="start">РАЗРЕЖЕННОЕ ВНИМАНИЕ</text>
+<text x="311" y="182" font-family="Arial" font-size="18" fill="#AA510B" font-weight="bold" text-anchor="start">ПРЕДВЫБОРКА СТРАНИЦ</text>
+<rect x="0" y="208" width="256" height="83" fill="#F2F5F7" />
+<rect x="0" y="208" width="256" height="4" fill="#162D43" />
+<text x="128.0" y="243" font-family="Arial" font-size="23" fill="#162D43" font-weight="bold" text-anchor="middle">Индексатор</text>
+<text x="128.0" y="272" font-family="Arial" font-size="19" fill="#162D43" font-weight="normal" text-anchor="middle">Текущий запрос → top-k</text>
+<rect x="310" y="208" width="313" height="83" fill="#FFF0DF" />
+<rect x="310" y="208" width="313" height="4" fill="#AA510B" />
+<text x="466.5" y="243" font-family="Arial" font-size="23" fill="#AA510B" font-weight="bold" text-anchor="middle">Прогноз FlashKV</text>
+<text x="466.5" y="272" font-family="Arial" font-size="19" fill="#162D43" font-weight="normal" text-anchor="middle">Прошлый шаг + соседний слой</text>
+<rect x="677" y="208" width="283" height="83" fill="#FFF0DF" />
+<rect x="677" y="208" width="283" height="4" fill="#AA510B" />
+<text x="818.5" y="243" font-family="Arial" font-size="23" fill="#AA510B" font-weight="bold" text-anchor="middle">Подготовка страниц</text>
+<text x="818.5" y="272" font-family="Arial" font-size="19" fill="#162D43" font-weight="normal" text-anchor="middle">Восстановление страниц</text>
+<line x1="623" x2="674" y1="249" y2="249" stroke="#AA510B" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="674" x2="665.474754779405" y1="249" y2="243.77312771069342" stroke="#AA510B" stroke-width="3" stroke-dasharray="none" />
+<line x1="674" x2="665.474754779405" y1="249" y2="254.22687228930658" stroke="#AA510B" stroke-width="3" stroke-dasharray="none" />
+<line x1="819" x2="819" y1="291" y2="351" stroke="#AA510B" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="819" x2="824.2268722893066" y1="351" y2="342.4747547794049" stroke="#AA510B" stroke-width="3" stroke-dasharray="none" />
+<line x1="819" x2="813.7731277106934" y1="351" y2="342.4747547794049" stroke="#AA510B" stroke-width="3" stroke-dasharray="none" />
+<rect x="677" y="354" width="283" height="83" fill="#FFF0DF" />
+<rect x="677" y="354" width="283" height="4" fill="#AA510B" />
+<text x="818.5" y="389" font-family="Arial" font-size="23" fill="#AA510B" font-weight="bold" text-anchor="middle">Пул страниц FP16</text>
+<text x="818.5" y="418" font-family="Arial" font-size="19" fill="#162D43" font-weight="normal" text-anchor="middle">Повторное использование</text>
+<rect x="310" y="354" width="313" height="83" fill="#F2F5F7" />
+<rect x="310" y="354" width="313" height="4" fill="#162D43" />
+<text x="466.5" y="389" font-family="Arial" font-size="23" fill="#162D43" font-weight="bold" text-anchor="middle">Проверка итогового top-k</text>
+<text x="466.5" y="418" font-family="Arial" font-size="19" fill="#162D43" font-weight="normal" text-anchor="middle">Подготовка недостающих</text>
+<rect x="0" y="354" width="256" height="83" fill="#F2F5F7" />
+<rect x="0" y="354" width="256" height="4" fill="#162D43" />
+<text x="128.0" y="389" font-family="Arial" font-size="23" fill="#162D43" font-weight="bold" text-anchor="middle">Внимание</text>
+<text x="128.0" y="418" font-family="Arial" font-size="19" fill="#162D43" font-weight="normal" text-anchor="middle">Только выбранные</text>
+<line x1="128" x2="128" y1="291" y2="321" stroke="#162D43" stroke-width="2" stroke-dasharray="none" />
+<line x1="128" x2="467" y1="321" y2="321" stroke="#162D43" stroke-width="2" stroke-dasharray="none" />
+<line x1="467" x2="467" y1="321" y2="351" stroke="#162D43" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="467" x2="472.2268722893066" y1="351" y2="342.4747547794049" stroke="#162D43" stroke-width="3" stroke-dasharray="none" />
+<line x1="467" x2="461.7731277106934" y1="351" y2="342.4747547794049" stroke="#162D43" stroke-width="3" stroke-dasharray="none" />
+<line x1="677" x2="626" y1="396" y2="396" stroke="#AA510B" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="626" x2="634.525245220595" y1="396" y2="401.2268722893066" stroke="#AA510B" stroke-width="3" stroke-dasharray="none" />
+<line x1="626" x2="634.525245220595" y1="396" y2="390.7731277106934" stroke="#AA510B" stroke-width="3" stroke-dasharray="none" />
+<line x1="310" x2="259" y1="396" y2="396" stroke="#162D43" stroke-width="2.5" stroke-dasharray="none" />
+<line x1="259" x2="267.5252452205951" y1="396" y2="401.2268722893066" stroke="#162D43" stroke-width="3" stroke-dasharray="none" />
+<line x1="259" x2="267.5252452205951" y1="396" y2="390.7731277106934" stroke="#162D43" stroke-width="3" stroke-dasharray="none" /></svg>

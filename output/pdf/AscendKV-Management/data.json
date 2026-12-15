@@ -1,0 +1,161 @@
+{
+  "retrieval_columns": [
+    "codec",
+    "payload_bits",
+    "recall_percent",
+    "mean_rank",
+    "spearman",
+    "phase_deg",
+    "GLM_low",
+    "GLM_high"
+  ],
+  "retrieval": [
+    [
+      "LM2",
+      2,
+      43.75,
+      1010.2,
+      0.899969,
+      18.6,
+      2.25,
+      2.5
+    ],
+    [
+      "E8",
+      2,
+      68.75,
+      346.7,
+      0.993521,
+      8.13,
+      2.5,
+      3.0
+    ],
+    [
+      "L24",
+      2,
+      75.0,
+      337.0,
+      0.9914,
+      7.98,
+      2.33,
+      2.67
+    ],
+    [
+      "LM3",
+      3,
+      68.75,
+      391.8,
+      0.970886,
+      9.92,
+      3.25,
+      3.5
+    ],
+    [
+      "E8",
+      3,
+      75.0,
+      334.5,
+      0.996505,
+      4.74,
+      3.5,
+      4.0
+    ],
+    [
+      "L24",
+      3,
+      75.0,
+      324.0,
+      0.996867,
+      4.57,
+      3.33,
+      3.67
+    ],
+    [
+      "LM4",
+      4,
+      75.0,
+      298.5,
+      0.992616,
+      5.24,
+      4.25,
+      4.5
+    ],
+    [
+      "E8",
+      4,
+      75.0,
+      321.5,
+      0.998777,
+      2.83,
+      4.5,
+      5.0
+    ],
+    [
+      "L24",
+      4,
+      75.0,
+      307.5,
+      0.998653,
+      2.73,
+      4.33,
+      4.67
+    ]
+  ],
+  "qa_columns": [
+    "subset",
+    "FP16",
+    "LM4",
+    "E8"
+  ],
+  "qa": [
+    [
+      "MuSiQue",
+      55.22,
+      55.7,
+      51.26
+    ],
+    [
+      "2WikiMQA",
+      68.06,
+      68.07,
+      64.71
+    ],
+    [
+      "HotpotQA",
+      68.02,
+      68.31,
+      67.15
+    ]
+  ],
+  "questions_per_subset": 200,
+  "budget": {
+    "tokens": 1048576,
+    "page": 128,
+    "dim": 128,
+    "protected_tokens_example": 132,
+    "formats": [
+      [
+        "K4V2",
+        3,
+        3.375,
+        3.75,
+        1
+      ],
+      [
+        "K2V2",
+        2,
+        2.5,
+        3,
+        2
+      ]
+    ]
+  },
+  "budget_columns": [
+    "name",
+    "payload",
+    "low_total",
+    "high_total",
+    "pool_streams"
+  ],
+  "source": "TurboQuant Deferred & Hybrid Paged KV-Cache Acceleration \u00a7\u00a72.1\u20132.2. Budget derived from GLM ranges. Protected tokens are an illustrative extra copy."
+}

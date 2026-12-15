@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="558" viewBox="0 0 960 558"><rect width="960" height="558" fill="#FFFFFF" />
+<text x="0" y="22" font-family="Arial" font-size="18" fill="#516577" font-weight="bold" text-anchor="start">НА СЛОЙ И KV-ГОЛОВУ  /  1 048 576 ТОКЕНОВ</text>
+<text x="960" y="22" font-family="Arial" font-size="19" fill="#516577" font-weight="bold" text-anchor="end">МиБ</text>
+<text x="0" y="74" font-family="Arial" font-size="22" fill="#516577" font-weight="bold" text-anchor="start">FP16</text>
+<rect x="119" y="50" width="688" height="32" fill="#516577" />
+<text x="463.0" y="73" font-family="Arial" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">512</text>
+<text x="958" y="74" font-family="Arial" font-size="21" fill="#516577" font-weight="bold" text-anchor="end">Всего 512</text>
+<text x="0" y="131" font-family="Arial" font-size="22" fill="#265FA8" font-weight="bold" text-anchor="start">LM4</text>
+<rect x="119" y="107" width="172" height="32" fill="#265FA8" />
+<text x="205.0" y="130" font-family="Arial" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">128</text>
+<rect x="291" y="107" width="21.5" height="32" fill="#AFC1CF" />
+<text x="354" y="131" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">Коды 128 + метаданные 16</text>
+<text x="958" y="131" font-family="Arial" font-size="21" fill="#265FA8" font-weight="bold" text-anchor="end">Сверх лимита 16</text>
+<text x="0" y="188" font-family="Arial" font-size="22" fill="#00796E" font-weight="bold" text-anchor="start">K4V2</text>
+<rect x="119" y="164" width="129" height="32" fill="#00796E" />
+<text x="183.5" y="187" font-family="Arial" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">96</text>
+<rect x="248" y="164" width="32.25" height="32" fill="#AFC1CF" />
+<rect x="280.25" y="164" width="10.75" height="32" fill="#F1B878" />
+<text x="354" y="188" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">Коды 96 + метаданные 24</text>
+<text x="958" y="188" font-family="Arial" font-size="21" fill="#AA510B" font-weight="bold" text-anchor="end">Свободно 8</text>
+<text x="0" y="245" font-family="Arial" font-size="22" fill="#00796E" font-weight="bold" text-anchor="start">K2V2</text>
+<rect x="119" y="221" width="86" height="32" fill="#00796E" />
+<text x="162.0" y="244" font-family="Arial" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">64</text>
+<rect x="205" y="221" width="43" height="32" fill="#AFC1CF" />
+<rect x="248" y="221" width="43" height="32" fill="#F1B878" />
+<text x="354" y="245" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">Коды 64 + метаданные 32</text>
+<text x="958" y="245" font-family="Arial" font-size="21" fill="#AA510B" font-weight="bold" text-anchor="end">Свободно 32</text>
+<line x1="291" x2="291" y1="40" y2="264" stroke="#162D43" stroke-width="2" stroke-dasharray="5,4" />
+<text x="291" y="289" font-family="Arial" font-size="20" fill="#162D43" font-weight="bold" text-anchor="start">Лимит 128 МиБ при сжатии 4×</text>
+<line x1="0" x2="960" y1="307" y2="307" stroke="#CFDCE4" stroke-width="2" stroke-dasharray="none" />
+<text x="0" y="342" font-family="Arial" font-size="18" fill="#516577" font-weight="bold" text-anchor="start">ЁМКОСТЬ ПУЛА СТРАНИЦ</text>
+<text x="958" y="342" font-family="Arial" font-size="19" fill="#516577" font-weight="normal" text-anchor="end">До выравнивания, рабочих буферов и резерва FP16</text>
+<text x="0" y="389" font-family="Arial" font-size="22" fill="#00796E" font-weight="bold" text-anchor="start">K4V2</text>
+<rect x="120" y="368" width="384" height="24" fill="#F2F5F7" />
+<rect x="120" y="368" width="64.0" height="24" fill="#AA510B" />
+<rect x="184.0" y="368" width="96.0" height="24" fill="#F1B878" />
+<text x="534" y="389" font-family="Arial" font-size="21" fill="#AA510B" font-weight="bold" text-anchor="start">8–20 МиБ</text>
+<text x="958" y="389" font-family="Arial" font-size="21" fill="#162D43" font-weight="bold" text-anchor="end">256–640 страниц V</text>
+<text x="0" y="455" font-family="Arial" font-size="22" fill="#00796E" font-weight="bold" text-anchor="start">K2V2</text>
+<rect x="120" y="434" width="384" height="24" fill="#F2F5F7" />
+<rect x="120" y="434" width="256.0" height="24" fill="#AA510B" />
+<rect x="376.0" y="434" width="128.0" height="24" fill="#F1B878" />
+<text x="534" y="455" font-family="Arial" font-size="21" fill="#AA510B" font-weight="bold" text-anchor="start">32–48 МиБ</text>
+<text x="958" y="455" font-family="Arial" font-size="21" fill="#162D43" font-weight="bold" text-anchor="end">512–768 пар KV</text>
+<text x="120" y="484" font-family="Arial" font-size="18" fill="#516577" font-weight="normal" text-anchor="middle">0</text>
+<text x="248" y="484" font-family="Arial" font-size="18" fill="#516577" font-weight="normal" text-anchor="middle">16</text>
+<text x="376" y="484" font-family="Arial" font-size="18" fill="#516577" font-weight="normal" text-anchor="middle">32</text>
+<text x="504" y="484" font-family="Arial" font-size="18" fill="#516577" font-weight="normal" text-anchor="middle">48</text>
+<rect x="0" y="504" width="960" height="51" fill="#F2F5F7" />
+<text x="480" y="537" font-family="Arial" font-size="20" fill="#162D43" font-weight="bold" text-anchor="middle">Пример резерва FP16   /   4 начальных и 128 последних токенов требуют 66 КиБ для K и V.</text></svg>

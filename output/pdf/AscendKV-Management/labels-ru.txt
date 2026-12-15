@@ -1,0 +1,101 @@
+PREFILL  /  APPEND|PREFILL  /  НОВЫЕ ДАННЫЕ
+Compressed history stays resident|Сжатая история остаётся в памяти
+LM4 or E8 keys · E8 values|Ключи LM4 или E8 · значения E8
+Paged KV cache|Страничный KV-кэш
+Codes + scales in HBM|Коды и масштабы в HBM
+SPARSE DECODE|РАЗРЕЖЕННОЕ ВНИМАНИЕ
+Sparse indexer|Индексатор
+Current query → top-k|Текущий запрос → top-k
+FlashKV predictor|Прогноз FlashKV
+Prior step + nearby layer|Прошлый шаг + соседний слой
+Page preparation|Подготовка страниц
+FP16 page pool|Пул страниц FP16
+Attention|Внимание
+Selected pages only|Только выбранные
+Codec|Метод
+Bits|Биты
+GLM bits incl. metadata|GLM, бит с метаданными
+Phase|Фаза
+Rank|Ранг
+Storage scale 0–5 bits per coordinate|Объём от 0 до 5 бит на координату
+Recall scale 0–100%|Полнота от 0 до 100%
+Color shows payload. Gray extends to the upper estimate. The tick marks the lower estimate.|Цвет — коды, серый — до верхней оценки объёма. Засечка отмечает нижнюю оценку.
+F1 score|Оценка F1
+TWO-PASSAGE EXAMPLE|ПРИМЕР С ДВУМЯ ФРАГМЕНТАМИ
+Gap = 2|Δ = 2
+Gap = 1|Δ = 1
+LM4 keys + E8 values|Ключи LM4 + значения E8
+E8 keys + E8 values|Ключи E8 + значения E8
+3.375–3.75 bits with metadata|3,375–3,75 бита с метаданными
+0.25–0.625 bits available|Остаётся 0,25–0,625 бита
+2.5–3 bits with metadata|2,5–3 бита с метаданными
+1–1.5 bits available|Остаётся 1–1,5 бита
+Online scaling · no offline calibration|Масштабирование без калибровки
+Multi-hop QA   →   LongBench v2 and agent tasks   →   Peak KV memory ≤ 25%|Многошаговые вопросы  →  LongBench v2 и задачи агентов  →  Пик памяти KV ≤ 25%
+ILLUSTRATIVE NPU SCHEDULE|СХЕМА РАБОТЫ NPU
+Execution order only · no timing scale|Порядок операций без масштаба времени
+01   Direct unpacking|01   Прямая распаковка
+Model|Модель
+Layers n−2, n−1|Слои n−2, n−1
+Wait|Пауза
+02   Temporal reuse|02   Повторное использование
+A and B already resident|A и B уже в памяти
+A, B ready|A и B готовы
+03   Two-layer lookahead|03   Прогноз на два слоя вперёд
+A and B resident · C predicted · D missed|A и B в пуле · C предсказана · D пропущена
+C ready|C готова
+PER LAYER AND KV HEAD  /  1,048,576 TOKENS|НА СЛОЙ И KV-ГОЛОВУ  /  1 048 576 ТОКЕНОВ
+MiB|МиБ
+512 total|Всего 512
+128 payload + 16 metadata|Коды 128 + метаданные 16
+96 payload + 24 metadata|Коды 96 + метаданные 24
+8 free|Свободно 8
+64 payload + 32 metadata|Коды 64 + метаданные 32
+32 free|Свободно 32
+128 MiB cap for 4×|Лимит 128 МиБ при сжатии 4×
+Before padding, scratch and FP16 reserves|До выравнивания, рабочих буферов и резерва FP16
+8–20 MiB|8–20 МиБ
+256–640 V pages|256–640 страниц V
+32–48 MiB|32–48 МиБ
+512–768 KV pairs|512–768 пар KV
+Example FP16 reserve   /   4 sink + 128 recent tokens cost 66 KiB extra for K and V.|Пример резерва FP16   /   4 начальных и 128 последних токенов требуют 66 КиБ для K и V.
+FRESH LM4 PREFILL|PREFILL БЕЗ ИСТОРИИ · LM4
+Illustration only · no timing scale|Схема без масштаба времени
+A   Immediate write|A   Немедленная запись
+B   Deferred write|B   Отложенная запись
+C   Partial overlap|C   Частичное перекрытие
+Same stream|Один поток
+Compute and HBM contention|Конкуренция за ядра и HBM
+KV stream|Поток KV
+Idle|Простой
+K and V rotation|Поворот K и V
+KV encoding|Кодирование K и V
+PREDICTIVE PREFETCH|ПРЕДВЫБОРКА СТРАНИЦ
+Page reconstruction|Восстановление страниц
+Resident page reuse|Повторное использование
+Final top-k validation|Проверка итогового top-k
+Completion of missing pages|Подготовка недостающих
+Unchanged rank, lower weight|Тот же ранг при меньшем весе
+INITIAL CONFIGURATION|ИСХОДНАЯ КОНФИГУРАЦИЯ
+HIGHER PAGE CAPACITY|УВЕЛИЧЕННАЯ ЁМКОСТЬ ПУЛА
+Effect of key precision|Влияние точности ключей
+No offline calibration · K2V4 control|Без калибровки · сравнение с K2V4
+KVarN for keys and values|KVarN для ключей и значений
+Optional OSCAR for values|Дополнительно — OSCAR для V
+Offline calibration per checkpoint|Калибровка для каждой версии весов
+Empty page pool|Пустой пул страниц
+Pending selection|Ожидание выбора
+Reconstruction of A–D begins after final selection.|Восстановление A–D начинается после окончательного выбора.
+Reuse of A and B limits reconstruction to C and D.|При повторном использовании A и B требуется восстановить только C и D.
+The miss on D delays attention after final selection.|После выбора top-k вычисление внимания задерживается до готовности D.
+Forecast|Прогноз
+X unused|X не нужна
+PAGE POOL CAPACITY|ЁМКОСТЬ ПУЛА СТРАНИЦ
+16 over limit|Сверх лимита 16
+Completion before first read|Готовность до первого чтения
+First read|Чтение
+Attention + downstream layers|Внимание и следующие слои
+Encoding + write|Сжатие и запись
+Baselines|Базовые варианты
+FP16, LM4 and LM3|FP16, LM4 и LM3
+Page decoding|Распаковка

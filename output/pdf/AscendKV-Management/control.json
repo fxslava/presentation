@@ -1,0 +1,116 @@
+[
+  {
+    "k": "Full Hadamard",
+    "v": "Reference",
+    "mode": "all-int2",
+    "codec": "historical",
+    "group": 128,
+    "bytes": null,
+    "bpe": null,
+    "valid_pairs": 3149568,
+    "output_elements": 983040,
+    "logit_mse": 0.4791697736860898,
+    "output_mse": 0.004563093640254783,
+    "interaction_mse": 0.0,
+    "documents": [
+      {
+        "doc_id": "test:ae237715d27419310bb03de2c9be2439e92bac7f1d0c1da9c7f3933b0ea14a9d",
+        "output_sse": 905.4048613316643,
+        "logit_sse": 247256.62428613973,
+        "output_elements": 196608,
+        "valid_pairs": 521088
+      },
+      {
+        "doc_id": "test:642d91acd1132d23f6d58f3be8682359b455d09fc0f845b9cb4673ee7abe5a01",
+        "output_sse": 711.1609665121562,
+        "logit_sse": 384988.8473434568,
+        "output_elements": 196608,
+        "valid_pairs": 787200
+      },
+      {
+        "doc_id": "test:63a3e54c20dc6afc1f6afcb909db277ea2f45e7efa52215a4611a586632d10be",
+        "output_sse": 993.5828227884394,
+        "logit_sse": 377371.0274788098,
+        "output_elements": 196608,
+        "valid_pairs": 787200
+      },
+      {
+        "doc_id": "test:a36ddb72fec430c0ab9b29052675fb0c48386a68e6c60af80135320621ee48e3",
+        "output_sse": 759.1894822569566,
+        "logit_sse": 367994.2500787281,
+        "output_elements": 196608,
+        "valid_pairs": 787200
+      },
+      {
+        "doc_id": "test:65541c419587de7cc3cca306bcd82b1fd509ed9be3f30a7d18e38eb9f86f1595",
+        "output_sse": 1116.3654392268454,
+        "logit_sse": 131567.03658181615,
+        "output_elements": 196608,
+        "valid_pairs": 266880
+      }
+    ],
+    "k_only_sse": 0.004563093640254783,
+    "v_only_sse": 0.0,
+    "modulation_sse": 0.0,
+    "cross_k_v": 0.0,
+    "cross_k_modulation": 0.0,
+    "cross_v_modulation": 0.0
+  },
+  {
+    "k": "Dense Cayley",
+    "v": "Reference",
+    "mode": "all-int2",
+    "codec": "historical",
+    "group": 128,
+    "bytes": null,
+    "bpe": null,
+    "valid_pairs": 3149568,
+    "output_elements": 983040,
+    "logit_mse": 0.36006559344711137,
+    "output_mse": 0.005718365758249097,
+    "interaction_mse": 0.0,
+    "documents": [
+      {
+        "doc_id": "test:ae237715d27419310bb03de2c9be2439e92bac7f1d0c1da9c7f3933b0ea14a9d",
+        "output_sse": 941.9270950602245,
+        "logit_sse": 185475.4848903089,
+        "output_elements": 196608,
+        "valid_pairs": 521088
+      },
+      {
+        "doc_id": "test:642d91acd1132d23f6d58f3be8682359b455d09fc0f845b9cb4673ee7abe5a01",
+        "output_sse": 802.1256929860472,
+        "logit_sse": 281814.7734994256,
+        "output_elements": 196608,
+        "valid_pairs": 787200
+      },
+      {
+        "doc_id": "test:63a3e54c20dc6afc1f6afcb909db277ea2f45e7efa52215a4611a586632d10be",
+        "output_sse": 1196.2941613514556,
+        "logit_sse": 288089.111135802,
+        "output_elements": 196608,
+        "valid_pairs": 787200
+      },
+      {
+        "doc_id": "test:a36ddb72fec430c0ab9b29052675fb0c48386a68e6c60af80135320621ee48e3",
+        "output_sse": 947.4636238950061,
+        "logit_sse": 284639.3876635302,
+        "output_elements": 196608,
+        "valid_pairs": 787200
+      },
+      {
+        "doc_id": "test:65541c419587de7cc3cca306bcd82b1fd509ed9be3f30a7d18e38eb9f86f1595",
+        "output_sse": 1733.571701696459,
+        "logit_sse": 94032.31383296486,
+        "output_elements": 196608,
+        "valid_pairs": 266880
+      }
+    ],
+    "k_only_sse": 0.005718365758249097,
+    "v_only_sse": 0.0,
+    "modulation_sse": 0.0,
+    "cross_k_v": 0.0,
+    "cross_k_modulation": 0.0,
+    "cross_v_modulation": 0.0
+  }
+]
