@@ -7,13 +7,13 @@ SPARSE DECODE|РАЗРЕЖЕННОЕ ВНИМАНИЕ
 Sparse indexer|Индексатор
 Current query → top-k|Текущий запрос → top-k
 FlashKV predictor|Прогноз FlashKV
-Prior step + nearby layer|Прошлый шаг + соседний слой
+History or early indexing|История или ранний отбор
 Page preparation|Подготовка страниц
 FP16 page pool|Пул страниц FP16
 Attention|Внимание
 Selected pages only|Только выбранные
 Codec|Метод
-Bits|Биты
+Bits per coordinate|Бит на координату
 GLM bits incl. metadata|GLM, бит с метаданными
 Phase|Фаза
 Rank|Ранг
@@ -97,5 +97,18 @@ First read|Чтение
 Attention + downstream layers|Внимание и следующие слои
 Encoding + write|Сжатие и запись
 Baselines|Базовые варианты
-FP16, LM4 and LM3|FP16, LM4 и LM3
 Page decoding|Распаковка
+PREFILL  /  TARGET DESIGN|PREFILL  /  ЦЕЛЕВАЯ СХЕМА
+TurboQuant infrastructure · K2V2|Инфраструктура TurboQuant · K2V2
+Variance scaling|Нормализация
+2-bit keys and values|K и V по 2 бита
+E8 dequantization|Деквантование E8
+Predicted misses|Прогноз промахов
+FlashKV page pool|Пул FlashKV
+FP16 page reuse|Повторное чтение FP16
+GLM estimate, bits|Оценка для GLM, бит
+INTERMEDIATE VALIDATION|ПРОМЕЖУТОЧНАЯ ПРОВЕРКА
+PREFERRED TARGET|ЦЕЛЕВАЯ АРХИТЕКТУРА
+FP16 and LM4|FP16 и LM4
+OSCAR for V if quality falls short|OSCAR для V при потере качества
+QA and agent validation   →   Peak KV memory ≤ 25%   →   FlashKV throughput test|Качество ответов и задачи агентов  →  Пик памяти KV ≤ 25%  →  Скорость с FlashKV

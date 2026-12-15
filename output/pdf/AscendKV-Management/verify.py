@@ -11,7 +11,25 @@ for line in rows:
  if 'Gosset' in line or 'Leech' in line or 'Scalar (Lloyd' in line:
   b=int(nums(c[0])[0])
   r.append([('LM'+str(b) if 'Scalar' in line else 'E8' if 'Gosset' in line else 'L24'),b,100*nums(c[5])[0],*[nums(x)[0] for x in c[6:9]],*nums(c[4])])
-assert r==D['retrieval'] and len(r)==9
+import csv
+with open('retrieval-sweep.csv',newline='') as f:
+ sweep=list(csv.DictReader(f))
+assert len(r)==len(D['retrieval'])==9 and len(sweep)==36
+for a,summary in zip(D['retrieval'],r):
+ assert a[:3]+a[6:]==summary[:3]+summary[6:]
+ mode={'E8':'lloydmax_e8','L24':'lloydmax_e24'}.get(a[0],'lloydmax')
+ runs=[x for x in sweep if x['mode']==mode and int(x['bit_width'])==a[1]]
+ assert len(runs)==4
+ x,=[v for v in runs if int(v['context_length'])==1048576]
+ assert int(x['compressed_slots'])==262144 and int(x['total_needles'])==16
+ assert int(x['needles_found'])/16==float(x['mean_needle_recall_at_128'])==a[2]/100
+ for j,(k,precision) in enumerate(zip(['mean_needle_absolute_rank','mean_spearman_rho','counterfactual_rope_phase_error_deg'],[1,6,2]),3):
+  assert float(x[k])==a[j]
+  assert round(mean(float(t[k]) for t in runs),precision)==summary[j],(mode,k)
+for bits, hits in [(2,[7,11,12]),(3,[11,12,12]),(4,[12,12,12])]:
+ group=[a for a in D['retrieval'] if a[1]==bits]
+ assert [a[0] for a in group]==['LM'+str(bits),'E8','L24']
+ assert [a[2]*16/100 for a in group]==hits
 for a in D['qa']:
  c=row(a[0].lower())
  assert [nums(x)[0] for x in c[3:7]]==[200]+a[1:]

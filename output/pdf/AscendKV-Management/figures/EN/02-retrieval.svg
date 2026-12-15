@@ -1,122 +1,122 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="517" viewBox="0 0 960 517"><rect width="960" height="517" fill="#FFFFFF"/>
 <text x="0" y="24" font-family="Arial" font-size="18" fill="#516577" font-weight="bold" text-anchor="start">Codec</text>
-<text x="120" y="24" font-family="Arial" font-size="18" fill="#516577" font-weight="bold" text-anchor="start">Bits</text>
-<text x="198" y="24" font-family="Arial" font-size="18" fill="#516577" font-weight="bold" text-anchor="start">GLM bits incl. metadata</text>
+<text x="84" y="24" font-family="Arial" font-size="18" fill="#516577" font-weight="bold" text-anchor="start">Bits per coordinate</text>
+<text x="278" y="24" font-family="Arial" font-size="18" fill="#516577" font-weight="bold" text-anchor="start">GLM estimate, bits</text>
 <text x="532" y="24" font-family="Arial" font-size="18" fill="#516577" font-weight="bold" text-anchor="start">Recall@128</text>
 <text x="798" y="24" font-family="Arial" font-size="18" fill="#516577" font-weight="bold" text-anchor="start">Phase</text>
 <text x="958" y="24" font-family="Arial" font-size="18" fill="#516577" font-weight="bold" text-anchor="end">Rank</text>
 <line x1="0" x2="960" y1="35" y2="35" stroke="#CFDCE4" stroke-width="2" stroke-dasharray="none"/>
 <text x="4" y="66" font-family="Arial" font-size="22" fill="#265FA8" font-weight="bold" text-anchor="start">LM2</text>
-<text x="139" y="66" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">2</text>
-<rect x="199" y="50" width="145" height="14" fill="#F2F5F7"/>
-<rect x="199" y="50" width="58" height="14" fill="#265FA8"/>
-<rect x="257" y="50" width="14.5" height="14" fill="#B6C7D2"/>
-<line x1="264.25" x2="264.25" y1="47" y2="67" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
-<text x="360" y="66" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">2.25–2.50</text>
+<text x="168" y="66" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">2</text>
+<rect x="278" y="50" width="110" height="14" fill="#F2F5F7"/>
+<rect x="278" y="50" width="44" height="14" fill="#265FA8"/>
+<rect x="322" y="50" width="11.0" height="14" fill="#B6C7D2"/>
+<line x1="327.5" x2="327.5" y1="47" y2="67" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
+<text x="401" y="66" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">2.25–2.50</text>
 <rect x="533" y="50" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="50" width="65.1875" height="14" fill="#265FA8"/>
 <text x="773" y="66" font-family="Arial" font-size="20" fill="#265FA8" font-weight="bold" text-anchor="end">43.75%</text>
-<text x="855" y="66" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">18.60°</text>
-<text x="957" y="66" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">1,010.2</text>
+<text x="855" y="66" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">18.23°</text>
+<text x="957" y="66" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">1,842.1</text>
 <rect x="0" y="81" width="960" height="42" fill="#E3F4EF"/>
 <text x="4" y="110" font-family="Arial" font-size="22" fill="#00796E" font-weight="bold" text-anchor="start">E8</text>
-<text x="139" y="110" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">2</text>
-<rect x="199" y="94" width="145" height="14" fill="#F2F5F7"/>
-<rect x="199" y="94" width="58" height="14" fill="#00796E"/>
-<rect x="257" y="94" width="29.0" height="14" fill="#B6C7D2"/>
-<line x1="271.5" x2="271.5" y1="91" y2="111" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
-<text x="360" y="110" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">2.50–3.00</text>
+<text x="168" y="110" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">2</text>
+<rect x="278" y="94" width="110" height="14" fill="#F2F5F7"/>
+<rect x="278" y="94" width="44" height="14" fill="#00796E"/>
+<rect x="322" y="94" width="22.0" height="14" fill="#B6C7D2"/>
+<line x1="333.0" x2="333.0" y1="91" y2="111" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
+<text x="401" y="110" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">2.50–3.00</text>
 <rect x="533" y="94" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="94" width="102.4375" height="14" fill="#00796E"/>
 <text x="773" y="110" font-family="Arial" font-size="20" fill="#00796E" font-weight="bold" text-anchor="end">68.75%</text>
-<text x="855" y="110" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">8.13°</text>
-<text x="957" y="110" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">346.7</text>
+<text x="855" y="110" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">8.06°</text>
+<text x="957" y="110" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">135.2</text>
 <text x="4" y="154" font-family="Arial" font-size="22" fill="#75538F" font-weight="bold" text-anchor="start">L24</text>
-<text x="139" y="154" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">2</text>
-<rect x="199" y="138" width="145" height="14" fill="#F2F5F7"/>
-<rect x="199" y="138" width="58" height="14" fill="#75538F"/>
-<rect x="257" y="138" width="19.43" height="14" fill="#B6C7D2"/>
-<line x1="266.57" x2="266.57" y1="135" y2="155" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
-<text x="360" y="154" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">2.33–2.67</text>
+<text x="168" y="154" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">2</text>
+<rect x="278" y="138" width="110" height="14" fill="#F2F5F7"/>
+<rect x="278" y="138" width="44" height="14" fill="#75538F"/>
+<rect x="322" y="138" width="14.739999999999998" height="14" fill="#B6C7D2"/>
+<line x1="329.26" x2="329.26" y1="135" y2="155" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
+<text x="401" y="154" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">2.33–2.67</text>
 <rect x="533" y="138" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="138" width="111.75" height="14" fill="#75538F"/>
 <text x="773" y="154" font-family="Arial" font-size="20" fill="#75538F" font-weight="bold" text-anchor="end">75.00%</text>
-<text x="855" y="154" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">7.98°</text>
-<text x="957" y="154" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">337.0</text>
+<text x="855" y="154" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">8.25°</text>
+<text x="957" y="154" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">151.1</text>
 <line x1="0" x2="960" y1="167" y2="167" stroke="#CFDCE4" stroke-width="2" stroke-dasharray="none"/>
 <text x="4" y="198" font-family="Arial" font-size="22" fill="#265FA8" font-weight="bold" text-anchor="start">LM3</text>
-<text x="139" y="198" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">3</text>
-<rect x="199" y="182" width="145" height="14" fill="#F2F5F7"/>
-<rect x="199" y="182" width="87" height="14" fill="#265FA8"/>
-<rect x="286" y="182" width="14.5" height="14" fill="#B6C7D2"/>
-<line x1="293.25" x2="293.25" y1="179" y2="199" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
-<text x="360" y="198" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">3.25–3.50</text>
+<text x="168" y="198" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">3</text>
+<rect x="278" y="182" width="110" height="14" fill="#F2F5F7"/>
+<rect x="278" y="182" width="66" height="14" fill="#265FA8"/>
+<rect x="344" y="182" width="11.0" height="14" fill="#B6C7D2"/>
+<line x1="349.5" x2="349.5" y1="179" y2="199" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
+<text x="401" y="198" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">3.25–3.50</text>
 <rect x="533" y="182" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="182" width="102.4375" height="14" fill="#265FA8"/>
 <text x="773" y="198" font-family="Arial" font-size="20" fill="#265FA8" font-weight="bold" text-anchor="end">68.75%</text>
-<text x="855" y="198" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">9.92°</text>
-<text x="957" y="198" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">391.8</text>
+<text x="855" y="198" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">9.95°</text>
+<text x="957" y="198" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">190.7</text>
 <text x="4" y="242" font-family="Arial" font-size="22" fill="#00796E" font-weight="bold" text-anchor="start">E8</text>
-<text x="139" y="242" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">3</text>
-<rect x="199" y="226" width="145" height="14" fill="#F2F5F7"/>
-<rect x="199" y="226" width="87" height="14" fill="#00796E"/>
-<rect x="286" y="226" width="29.0" height="14" fill="#B6C7D2"/>
-<line x1="300.5" x2="300.5" y1="223" y2="243" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
-<text x="360" y="242" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">3.50–4.00</text>
+<text x="168" y="242" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">3</text>
+<rect x="278" y="226" width="110" height="14" fill="#F2F5F7"/>
+<rect x="278" y="226" width="66" height="14" fill="#00796E"/>
+<rect x="344" y="226" width="22.0" height="14" fill="#B6C7D2"/>
+<line x1="355.0" x2="355.0" y1="223" y2="243" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
+<text x="401" y="242" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">3.50–4.00</text>
 <rect x="533" y="226" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="226" width="111.75" height="14" fill="#00796E"/>
 <text x="773" y="242" font-family="Arial" font-size="20" fill="#00796E" font-weight="bold" text-anchor="end">75.00%</text>
-<text x="855" y="242" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">4.74°</text>
-<text x="957" y="242" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">334.5</text>
+<text x="855" y="242" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">4.63°</text>
+<text x="957" y="242" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">149.5</text>
 <text x="4" y="286" font-family="Arial" font-size="22" fill="#75538F" font-weight="bold" text-anchor="start">L24</text>
-<text x="139" y="286" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">3</text>
-<rect x="199" y="270" width="145" height="14" fill="#F2F5F7"/>
-<rect x="199" y="270" width="87" height="14" fill="#75538F"/>
-<rect x="286" y="270" width="19.43" height="14" fill="#B6C7D2"/>
-<line x1="295.57" x2="295.57" y1="267" y2="287" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
-<text x="360" y="286" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">3.33–3.67</text>
+<text x="168" y="286" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">3</text>
+<rect x="278" y="270" width="110" height="14" fill="#F2F5F7"/>
+<rect x="278" y="270" width="66" height="14" fill="#75538F"/>
+<rect x="344" y="270" width="14.739999999999998" height="14" fill="#B6C7D2"/>
+<line x1="351.26" x2="351.26" y1="267" y2="287" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
+<text x="401" y="286" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">3.33–3.67</text>
 <rect x="533" y="270" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="270" width="111.75" height="14" fill="#75538F"/>
 <text x="773" y="286" font-family="Arial" font-size="20" fill="#75538F" font-weight="bold" text-anchor="end">75.00%</text>
-<text x="855" y="286" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">4.57°</text>
-<text x="957" y="286" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">324.0</text>
+<text x="855" y="286" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">4.60°</text>
+<text x="957" y="286" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">136.0</text>
 <line x1="0" x2="960" y1="299" y2="299" stroke="#CFDCE4" stroke-width="2" stroke-dasharray="none"/>
 <text x="4" y="330" font-family="Arial" font-size="22" fill="#265FA8" font-weight="bold" text-anchor="start">LM4</text>
-<text x="139" y="330" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">4</text>
-<rect x="199" y="314" width="145" height="14" fill="#F2F5F7"/>
-<rect x="199" y="314" width="116" height="14" fill="#265FA8"/>
-<rect x="315" y="314" width="14.5" height="14" fill="#B6C7D2"/>
-<line x1="322.25" x2="322.25" y1="311" y2="331" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
-<text x="360" y="330" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">4.25–4.50</text>
+<text x="168" y="330" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">4</text>
+<rect x="278" y="314" width="110" height="14" fill="#F2F5F7"/>
+<rect x="278" y="314" width="88" height="14" fill="#265FA8"/>
+<rect x="366" y="314" width="11.0" height="14" fill="#B6C7D2"/>
+<line x1="371.5" x2="371.5" y1="311" y2="331" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
+<text x="401" y="330" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">4.25–4.50</text>
 <rect x="533" y="314" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="314" width="111.75" height="14" fill="#265FA8"/>
 <text x="773" y="330" font-family="Arial" font-size="20" fill="#265FA8" font-weight="bold" text-anchor="end">75.00%</text>
-<text x="855" y="330" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">5.24°</text>
-<text x="957" y="330" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">298.5</text>
+<text x="855" y="330" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">5.08°</text>
+<text x="957" y="330" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">153.1</text>
 <text x="4" y="374" font-family="Arial" font-size="22" fill="#00796E" font-weight="bold" text-anchor="start">E8</text>
-<text x="139" y="374" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">4</text>
-<rect x="199" y="358" width="145" height="14" fill="#F2F5F7"/>
-<rect x="199" y="358" width="116" height="14" fill="#00796E"/>
-<rect x="315" y="358" width="29.0" height="14" fill="#B6C7D2"/>
-<line x1="329.5" x2="329.5" y1="355" y2="375" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
-<text x="360" y="374" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">4.50–5.00</text>
+<text x="168" y="374" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">4</text>
+<rect x="278" y="358" width="110" height="14" fill="#F2F5F7"/>
+<rect x="278" y="358" width="88" height="14" fill="#00796E"/>
+<rect x="366" y="358" width="22.0" height="14" fill="#B6C7D2"/>
+<line x1="377.0" x2="377.0" y1="355" y2="375" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
+<text x="401" y="374" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">4.50–5.00</text>
 <rect x="533" y="358" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="358" width="111.75" height="14" fill="#00796E"/>
 <text x="773" y="374" font-family="Arial" font-size="20" fill="#00796E" font-weight="bold" text-anchor="end">75.00%</text>
-<text x="855" y="374" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">2.83°</text>
-<text x="957" y="374" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">321.5</text>
+<text x="855" y="374" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">2.81°</text>
+<text x="957" y="374" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">138.4</text>
 <text x="4" y="418" font-family="Arial" font-size="22" fill="#75538F" font-weight="bold" text-anchor="start">L24</text>
-<text x="139" y="418" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">4</text>
-<rect x="199" y="402" width="145" height="14" fill="#F2F5F7"/>
-<rect x="199" y="402" width="116" height="14" fill="#75538F"/>
-<rect x="315" y="402" width="19.43" height="14" fill="#B6C7D2"/>
-<line x1="324.57" x2="324.57" y1="399" y2="419" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
-<text x="360" y="418" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">4.33–4.67</text>
+<text x="168" y="418" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">4</text>
+<rect x="278" y="402" width="110" height="14" fill="#F2F5F7"/>
+<rect x="278" y="402" width="88" height="14" fill="#75538F"/>
+<rect x="366" y="402" width="14.739999999999998" height="14" fill="#B6C7D2"/>
+<line x1="373.26" x2="373.26" y1="399" y2="419" stroke="#162D43" stroke-width="2" stroke-dasharray="none"/>
+<text x="401" y="418" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="start">4.33–4.67</text>
 <rect x="533" y="402" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="402" width="111.75" height="14" fill="#75538F"/>
 <text x="773" y="418" font-family="Arial" font-size="20" fill="#75538F" font-weight="bold" text-anchor="end">75.00%</text>
-<text x="855" y="418" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">2.73°</text>
-<text x="957" y="418" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">307.5</text>
+<text x="855" y="418" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">2.71°</text>
+<text x="957" y="418" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">149.2</text>
 <line x1="0" x2="960" y1="445" y2="445" stroke="#CFDCE4" stroke-width="2" stroke-dasharray="none"/>
 <text x="1" y="476" font-family="Arial" font-size="19" fill="#516577" font-weight="bold" text-anchor="start">Storage scale 0–5 bits per coordinate</text>
 <text x="532" y="476" font-family="Arial" font-size="19" fill="#516577" font-weight="bold" text-anchor="start">Recall scale 0–100%</text>
