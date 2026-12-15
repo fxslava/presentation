@@ -12,20 +12,20 @@
 
 **Storage examples.** Standalone Ascend stores 32 two-byte labels and one FP32 scale per 256 coordinates, or 2.125 bits per coordinate. The GLM estimate adds 4–8 metadata bits per 16-bit codeword, yielding 2.50–3.00 bits per coordinate before alignment. Neither figure verifies retrieval equivalence.
 
-## Why the report and Figure 2 differ
+## How the published results were aggregated
 
-The report paired 1M recall with unweighted averages across 8,192, 32,768, 262,144 and 1,048,576 tokens. Both editions use only the last length. Rank is zero-based. Phase error is counterfactual because the search retained full-precision rotary coordinates.
+The report paired 1M recall with unweighted averages across 8,192, 32,768, 262,144 and 1,048,576 tokens. Both editions follow the original table. The last column below isolates one length for comparison. Rank is zero-based. Phase error is counterfactual because the search retained full-precision rotary coordinates.
 
 | E8 at two nominal bits per coordinate | Four lengths | 1M only |
 |---|---:|---:|
 | Recall@128 | 89.0625% | 68.75% |
-| Mean rank | 346.71875 | 135.1875 |
+| Mean rank | 346.7 | 135.1875 |
 | Phase error | 8.13° | 8.06° |
 | Spearman correlation | 0.993521 | 0.993618 |
 
 ## First quality experiment
 
-Fresh LM4 uses original K/V. Standalone E8 reads encoded pages. Test original BF16 Q/K/V in a common basis with prompts, masks, positions, writer and decode fixed. Check packet equality for identical layer inputs and paired multi-hop F1 before deferring writes. The 2.73-point loss remains unexplained.
+Fresh LM4 uses original K/V. Standalone E8 reads encoded pages. Paired trials will use original BF16 Q/K/V in a common basis with prompts, masks, positions, writer and decode fixed. Validation covers packet equality for identical layer inputs and multi-hop F1 before deferred writes. The 2.73-point loss remains unexplained.
 
 *Sources. ascend-moe-engine 21c8e01e, tests/research/ — dsv4_mla_niah_benchmark.py:565–609, extreme_niah_benchmark.py:413–490 and summarize_faithful_dsv4_ablations.py:107–128. See retrieval-sweep.csv, report-rows.txt:9 and probe_e8.py.*
 

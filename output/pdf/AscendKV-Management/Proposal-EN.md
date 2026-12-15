@@ -1,6 +1,6 @@
 # KV Cache Compression for 1M-Token Agent Workloads on Ascend
 
-The objective is to serve longer agent sessions and more concurrent requests within fixed HBM capacity while preserving multi-step reasoning, reliable tool use and compliance with earlier instructions.
+The project aims to reduce HBM requirements so the target model can run on the available Ascend hardware across its supported context window of up to **1M tokens**. Agents must retain multi-step reasoning, reliable tool use and compliance with earlier instructions.
 
 **At 1,048,576 tokens**, one configuration must deliver **at least 4× KV compression** (peak usage ≤25% of FP16), **at least 99% of FP16 accuracy on LongBench v2** and **at least 10% higher full-model decode throughput** than FP16.
 
@@ -8,7 +8,7 @@ Scalar TurboQuant misses the memory target because the LM4 payload consumes all 
 
 Beyond the original scalar assignment, the author independently evaluated lattice quantization and built an E8 prototype. On LongBench v1 it matched passage retrieval accuracy but lost 2.73 F1 points on multi-hop questions.
 
-**Extend TurboQuant with E8 VQ, KVarN and FlashKV.** Two-bit E8 could free space for reconstructed pages. KVarN may recover reasoning quality without offline calibration, while FlashKV could raise decode throughput by reusing pages and preparing them ahead of demand.
+**The proposed extension combines E8 VQ, KVarN and FlashKV within TurboQuant.** Two-bit E8 could free space for reconstructed pages. KVarN may recover reasoning quality without offline calibration, while FlashKV could raise decode throughput by reusing pages and preparing them ahead of demand.
 
 ![Proposed KV cache architecture for prefill and sparse decoding](figures/EN/01-system.svg)
 
@@ -22,7 +22,7 @@ The synthetic study compared scalar Lloyd–Max quantization with Gosset E8 and 
 
 ![Nominal precision, effective storage and retrieval results for nine quantizer configurations](figures/EN/02-retrieval.svg)
 
-*Figure 2. DSV4 MLA results at 1M tokens only. Rank starts at zero. Phase error estimates the effect of quantizing the rotary coordinates, which retained their original precision during retrieval.*
+*Figure 2. As in the original DSV4 MLA study, Recall@128 is reported at 1M tokens. Zero-based rank and estimated phase error are means across four context lengths. Rotary coordinates retained their original precision during retrieval.*
 
 ### Retrieval Depth and Sparse Attention
 
@@ -46,9 +46,9 @@ Across four English QA subsets, LM4 and FP16 both averaged approximately 61.74 F
 
 ### Diagnostic Evaluation
 
-**First isolate the prefill path.** For fresh prompts LM4 attention reads original K/V, while standalone E8 reads reconstructed K/V. This difference could contribute to the loss. Before changing the codec, repeat paired runs with original BF16 K/V for fresh attention only, keeping E8 storage and decode unchanged.
+**Effect of initial prefill.** For fresh prompts LM4 attention reads original K/V, while standalone E8 reads reconstructed K/V. This difference could contribute to the loss. Before any codec changes, paired trials will vary only the input to fresh attention, substituting original BF16 K/V while retaining E8 storage and decode.
 
-At 1M tokens, Spearman’s rank correlation was 0.993618 for nominal two-bit E8 and 0.992704 for LM4. These synthetic rankings cannot predict prototype F1. Comparing logit gaps, attention mass on supporting passages and attention outputs on identical prefixes can help locate the first divergence.
+Across the four context lengths, mean Spearman rank correlation was **0.993521 for two-bit E8** and **0.992616 for LM4**. Similar synthetic rankings can coexist with different F1 scores. The analysis will trace differences in logit gaps, attention weights on supporting passages and attention outputs for identical prefixes.
 
 **Test conditions.** Report §2.1 covers Qwen3.5-27B-w8a8-mtp on Ascend 950PR with ACLGraph, 128-token pages and a 65,536-token window. LongBench v2 at 1M tokens and agent task completion require separate validation.
 
@@ -56,19 +56,19 @@ At 1M tokens, Spearman’s rank correlation was 0.993618 for nominal two-bit E8 
 
 ## Implementation and Quality Recovery
 
-After the BF16 prefill test, validate the packed codec against a reference. The proposed fused kernel rotates K and V, encodes them independently and writes pages. Check bytes, reconstructed vectors and allocated memory.
+After the BF16 prefill trial, the proposed kernel will combine rotation, separate encoding of K and V, and page writes. Validation will measure memory use and compare stored bytes and reconstructed vectors with a reference implementation.
 
 ![Precision configurations, calibration requirements and quality evaluation](figures/EN/04-recovery.svg)
 
-*Figure 4. K4V2 is an intermediate quality control. The preferred K2V2 design adds KVarN before encoding and FlashKV at decode. Estimates assume equal K and V sizes and exclude extra buffers.*
+*Figure 4. K4V2 is an intermediate step toward K2V2 with KVarN and FlashKV. Estimates assume equal K and V sizes and exclude buffers.*
 
-**Storage accounting.** Intermediate tensor types do not determine codeword size. Standalone E8 uses a 16-bit codeword per eight coordinates and an FP32 scale per 256-coordinate row, or 2.125 bits per coordinate. GLM assumes 4–8 metadata bits per codeword, yielding 2.50–3.00 bits per coordinate before alignment and padding.
+**Storage.** Standalone E8 uses 16 bits per eight coordinates plus one FP32 scale per 256 coordinates, or 2.125 bits each. GLM assumes 4–8 metadata bits per codeword, yielding 2.50–3.00 bits per coordinate before alignment and padding.
 
 ### Validation Sequence
 
-**Precision controls.** K4V2 combines LM4 keys with E8 values. Compare K2V2 with K4V2 to isolate the key codec and with K2V4 to isolate the value codec. Use FP16 and LM4 as baselines on MuSiQue, 2WikiMQA and HotpotQA. Retest LSHT, where E8 accuracy fell from 53% to 50%.
+**Precision controls.** Comparisons of K2V2 with K4V2 and K2V4 isolate key and value precision, respectively. FP16 and LM4 provide baselines on MuSiQue, 2WikiMQA and HotpotQA. LSHT merits retesting after E8 accuracy fell from 53% to 50%.
 
-**Two-bit quality recovery.** [KVarN](https://arxiv.org/abs/2606.03458) normalizes variance across tokens and channels without offline calibration. Tests will assess error accumulation during autoregressive generation with E8, coefficient storage and runtime cost. Only a residual quality gap would justify testing [OSCAR](https://arxiv.org/abs/2605.17757) on values with layer-specific calibration for each checkpoint.
+**Reasoning quality.** After Hadamard rotation, [KVarN](https://arxiv.org/html/2606.03458v1) normalizes variance across tokens and channels. This helps preserve vector magnitudes and limits the accumulation of scaling errors during generation. On Qwen3-4B, two-bit KVarN achieved 60.0% accuracy on AIME24 versus 61.1% for FP16. Integration with E8 could preserve reasoning quality without offline calibration for each model. Trials will quantify accuracy, scale storage and latency. A persistent gap would justify testing [OSCAR](https://arxiv.org/abs/2605.17757) on values with layer-specific calibration for each checkpoint.
 
 ---
 
@@ -84,27 +84,27 @@ FlashKV would reuse reconstructed pages and predict demand from prior selections
 
 [MFlashKV §6](https://arxiv.org/html/2612.09588v1) found about two-thirds block reuse between steps across 1,533 production traces. In [MSA2 §3.3](https://arxiv.org/html/2612.07395v1), the target layer’s indexer applied to earlier hidden states achieved **over 80% Top-k overlap across most layers**. This supports early page preparation. The net benefit on Ascend remains unmeasured.
 
-The exact final selection governs attention. Misses trigger reconstruction, and reads wait for completion. Compare outputs with direct reconstruction to detect stale pages or synchronization errors.
+Attention uses the exact final selection once all required pages are ready. Direct reconstruction provides a reference for detecting stale data and synchronization errors.
 
-**Decode evaluation.** Compare direct reconstruction, reuse alone and prefetching 1, 2 and 4 layers ahead. Measure stalls, wasted work, HBM traffic and peak memory. Test the 1.10× throughput target under ideal prediction.
+**Decode evaluation.** Trials of direct reconstruction, reuse and prefetching 1, 2 and 4 layers ahead will measure stalls, wasted work, HBM traffic and peak memory. Ideal prediction provides an upper bound for assessing the 1.10× throughput target.
 
 ---
 
 ## Memory Budget for Dequantized Pages
 
-At 1M tokens, the GLM layout with equal K and V sizes contains 8,192 pages of 128 tokens per layer. One KV head with 128 coordinates per tensor occupies 512 MiB in FP16. Each effective bit per coordinate costs 32 MiB, yielding a total working memory limit of 128 MiB per head per layer.
+The target model must fit in the available Ascend HBM at its supported limit of 1M tokens. GLM uses 8,192 pages of 128 tokens per layer. With 128 coordinates each for K and V, one KV head per layer occupies 512 MiB in FP16. Each bit per coordinate costs 32 MiB, giving a 128 MiB budget for fourfold compression.
 
 ![Estimated memory allocation and capacity for dequantized pages](figures/EN/06-memory.svg)
 
-*Figure 6. The upper bars assume the higher metadata cost. Dark orange below indicates the remaining capacity under that assumption. Light orange indicates additional capacity at the lower cost. All values are analytical estimates.*
+*Figure 6. Analytical estimates. Upper bars assume higher metadata costs. Dark orange shows the remaining budget in that case, light orange the additional capacity at lower cost.*
 
-### Serving Capacity and HBM Traffic
+### Allocation of the HBM Budget
 
-Before buffers, K4V2 offers **4.27–4.74×** estimated compression and K2V2 **5.33–6.40×**. Within the cap, K4V2 leaves 8–20 MiB for FP16 values at 32 KiB per page. K2V2 leaves 32–48 MiB for complete KV pairs at 64 KiB each. Both pools duplicate compressed history.
+K4V2 offers an estimated 4.27–4.74× compression and leaves 8–20 MiB for FP16 value pages of 32 KiB. At 5.33–6.40×, **K2V2 leaves 32–48 MiB, or 25–37.5% of the fourfold-compression budget**, before implementation overhead. This space can accommodate KVarN scales and a FlashKV pool of reconstructed KV pages at 64 KiB each.
 
-Smaller caches could support longer sessions or more simultaneous requests at fixed HBM capacity. Concurrency also depends on weights, workspace and compute limits. Peak KV accounting includes staging, protected FP16 regions, alignment, allocator overhead, scratch, normalization and page rounding, with shared storage counted once.
+Both pools duplicate compressed data. Peak KV usage includes staging, protected FP16 regions, scratch space, alignment, allocator overhead and page rounding. The full model must also fit alongside weights and workspace, with shared memory counted once.
 
-In the Qwen hybrid test at batch size two, **KV read volume fell by a factor of 3.2** (2 GiB to 640 MiB). For GLM, the throughput gain depends on whether FlashKV reuse and prefetching offset vector reconstruction and pool traffic. Both memory and throughput require device measurements.
+In the Qwen hybrid test at batch size two, **KV reads fell by a factor of 3.2** (2 GiB to 640 MiB). Device tests will establish whether FlashKV offsets reconstruction costs and pool traffic on GLM.
 
 ---
 
@@ -120,19 +120,21 @@ FlashKV addresses repeated reads during decode. New context, including tool resp
 
 ### Scheduling and Resource Constraints
 
-First test the quality change with immediate writes. Then move rotation, quantization, packing and writes to a separate NPU stream. Limit temporary storage by staging page-aligned chunks and retain source tensors until completion events permit reuse. Synchronize before the first dependent read, including reads by later chunks, prefix reuse or decode.
+Initial quality tests will retain immediate writes. A second trial will move rotation, quantization, packing and writes to a separate NPU stream. Page-aligned chunks bound temporary storage. Completion events protect source tensors until writes finish and synchronize the first dependent read by later chunks, prefix reuse or decode.
 
-**Resource contention can offset the gain.** The native batch writer competes with model execution for Cube and Vector cores and HBM bandwidth. Profiling must quantify queue growth, interference with concurrent requests and residual waits at chunk boundaries and before decode. Kernel fusion, data layout and graph replay remain independent optimization options.
+**Resource contention can offset the gain.** The native batch writer competes with model execution for Cube and Vector cores and HBM bandwidth. Profiling will quantify queue growth, interference with concurrent requests and residual waits at chunk boundaries and before decode. Kernel fusion, data layout and graph replay remain independent optimization options.
 
 ---
 
 ## Validation and Acceptance Criteria
 
-**Acceptance at 1,048,576 tokens** requires one configuration to deliver **≥4× KV compression** (peak ≤25% of FP16), **≥99% of FP16 accuracy on LongBench v2** and **≥10% higher full-model decode throughput** than FP16. Agents must maintain task completion, correct tool use and compliance with instructions.
+**Acceptance at 1,048,576 tokens** requires **≥4× KV compression** (peak ≤25% of FP16), **≥99% of FP16 accuracy on LongBench v2** and **≥10% higher full-model decode throughput** than FP16 in one configuration. Agents must preserve task completion, tool reliability and instruction compliance.
 
-**LongBench v2.** Match the model, build, [questions](https://github.com/THUDM/LongBench), tokenization, visible context and generation settings. Report sample size and accuracy separately for inputs near 1M tokens.
+**LongBench v2.** Paired runs share the model, build, [questions](https://github.com/THUDM/LongBench), tokenization, visible context and generation settings. Results near 1M tokens include separate counts and accuracy.
 
-**Agent tasks.** Use identical repository snapshots, tools and step budgets. Verify patches and tests, trace the first divergence on failures relative to FP16 and measure time to first token (TTFT) after tool responses and total task time.
+**Agent tasks.** Trials use identical repositories, tools and step limits. Reviews cover patches, tests, first divergence from successful FP16 runs, time to first token (TTFT) after tool responses and total duration.
+
+**If FP16 exceeds available HBM at 1M tokens**, the target system will yield absolute throughput and peak memory at that length, with paired tests at shorter lengths. A separate 1M comparison on a larger system with matched batch size and parallelism cannot confirm speedup on the target hardware.
 
 ### Ascend 950PR Performance Measurements
 
@@ -143,12 +145,12 @@ First test the quality change with immediate writes. Then move rotation, quantiz
 | 27B English retrieval, time per output token | 24.3 ms | 24.4 ms |
 | 27B English retrieval, time to first token | 1.60 s | 75.46 s |
 
-*Report §§3.1, A.2 and C.3. The attention kernel achieved a 1.16× speedup. The hybrid pipeline at batch size two was near parity. The 27B test comprised 200 sequential requests averaging 12,873 input tokens.*
+*Report §§3.1, A.2 and C.3. The kernel ran 1.16× faster. At batch size two the hybrid pipeline was near parity. The 27B test used 200 sequential requests averaging 12,873 input tokens.*
 
 ### Prefill Performance and Mitigation
 
-The **47.1× rise in mean TTFT** has no established single cause. TurboQuant prefill attention runs outside full ACLGraph capture. Qwen3.5 recurrent layers can also limit baseline capture. With only scatter and decode enabled, multi-token LM4 writes use the PyTorch reference path despite native support for some configurations.
+The **47.1× rise in mean TTFT** has no single confirmed cause. TurboQuant prefill attention runs outside full ACLGraph capture. Qwen3.5 recurrent layers may also restrict baseline capture. With only scatter and decode enabled, multi-token LM4 writes use PyTorch despite native support for some configurations.
 
-Compare eager and piecewise execution on identical chunks, then vary the writer at fixed graph mode. Verify deferred bytes and outputs against immediate writes. Measure TTFT, prefill throughput, peak memory and interference under load.
+Profiling will isolate graph mode (eager or piecewise) and writer choice on matched chunks. Trials will compare immediate and deferred cache bytes, outputs, TTFT, prefill throughput, peak memory and interference under load.
 
-**Recommendation.** Proceed with staged E8 + KVarN + FlashKV research and development. Verify fresh prefill quality, packed storage and agent reliability before assessing full-model throughput. Begin prefill optimization in parallel.
+**Recommendation.** Staged development of E8, KVarN and FlashKV is recommended. Quality, memory and agent trials precede throughput testing. Prefill optimization can proceed in parallel.

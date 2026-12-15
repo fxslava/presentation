@@ -16,8 +16,8 @@
 <rect x="533" y="50" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="50" width="65.1875" height="14" fill="#265FA8"/>
 <text x="773" y="66" font-family="Arial" font-size="20" fill="#265FA8" font-weight="bold" text-anchor="end">43.75%</text>
-<text x="855" y="66" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">18.23°</text>
-<text x="957" y="66" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">1,842.1</text>
+<text x="855" y="66" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">18.60°</text>
+<text x="957" y="66" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">1,010.2</text>
 <rect x="0" y="81" width="960" height="42" fill="#E3F4EF"/>
 <text x="4" y="110" font-family="Arial" font-size="22" fill="#00796E" font-weight="bold" text-anchor="start">E8</text>
 <text x="168" y="110" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">2</text>
@@ -29,8 +29,8 @@
 <rect x="533" y="94" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="94" width="102.4375" height="14" fill="#00796E"/>
 <text x="773" y="110" font-family="Arial" font-size="20" fill="#00796E" font-weight="bold" text-anchor="end">68.75%</text>
-<text x="855" y="110" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">8.06°</text>
-<text x="957" y="110" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">135.2</text>
+<text x="855" y="110" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">8.13°</text>
+<text x="957" y="110" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">346.7</text>
 <text x="4" y="154" font-family="Arial" font-size="22" fill="#75538F" font-weight="bold" text-anchor="start">L24</text>
 <text x="168" y="154" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">2</text>
 <rect x="278" y="138" width="110" height="14" fill="#F2F5F7"/>
@@ -41,8 +41,8 @@
 <rect x="533" y="138" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="138" width="111.75" height="14" fill="#75538F"/>
 <text x="773" y="154" font-family="Arial" font-size="20" fill="#75538F" font-weight="bold" text-anchor="end">75.00%</text>
-<text x="855" y="154" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">8.25°</text>
-<text x="957" y="154" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">151.1</text>
+<text x="855" y="154" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">7.98°</text>
+<text x="957" y="154" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">337.0</text>
 <line x1="0" x2="960" y1="167" y2="167" stroke="#CFDCE4" stroke-width="2" stroke-dasharray="none"/>
 <text x="4" y="198" font-family="Arial" font-size="22" fill="#265FA8" font-weight="bold" text-anchor="start">LM3</text>
 <text x="168" y="198" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">3</text>
@@ -54,8 +54,8 @@
 <rect x="533" y="182" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="182" width="102.4375" height="14" fill="#265FA8"/>
 <text x="773" y="198" font-family="Arial" font-size="20" fill="#265FA8" font-weight="bold" text-anchor="end">68.75%</text>
-<text x="855" y="198" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">9.95°</text>
-<text x="957" y="198" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">190.7</text>
+<text x="855" y="198" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">9.92°</text>
+<text x="957" y="198" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">391.8</text>
 <text x="4" y="242" font-family="Arial" font-size="22" fill="#00796E" font-weight="bold" text-anchor="start">E8</text>
 <text x="168" y="242" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">3</text>
 <rect x="278" y="226" width="110" height="14" fill="#F2F5F7"/>
@@ -66,8 +66,8 @@
 <rect x="533" y="226" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="226" width="111.75" height="14" fill="#00796E"/>
 <text x="773" y="242" font-family="Arial" font-size="20" fill="#00796E" font-weight="bold" text-anchor="end">75.00%</text>
-<text x="855" y="242" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">4.63°</text>
-<text x="957" y="242" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">149.5</text>
+<text x="855" y="242" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">4.74°</text>
+<text x="957" y="242" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">334.5</text>
 <text x="4" y="286" font-family="Arial" font-size="22" fill="#75538F" font-weight="bold" text-anchor="start">L24</text>
 <text x="168" y="286" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">3</text>
 <rect x="278" y="270" width="110" height="14" fill="#F2F5F7"/>
@@ -78,8 +78,8 @@
 <rect x="533" y="270" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="270" width="111.75" height="14" fill="#75538F"/>
 <text x="773" y="286" font-family="Arial" font-size="20" fill="#75538F" font-weight="bold" text-anchor="end">75.00%</text>
-<text x="855" y="286" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">4.60°</text>
-<text x="957" y="286" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">136.0</text>
+<text x="855" y="286" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">4.57°</text>
+<text x="957" y="286" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">324.0</text>
 <line x1="0" x2="960" y1="299" y2="299" stroke="#CFDCE4" stroke-width="2" stroke-dasharray="none"/>
 <text x="4" y="330" font-family="Arial" font-size="22" fill="#265FA8" font-weight="bold" text-anchor="start">LM4</text>
 <text x="168" y="330" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">4</text>
@@ -91,8 +91,8 @@
 <rect x="533" y="314" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="314" width="111.75" height="14" fill="#265FA8"/>
 <text x="773" y="330" font-family="Arial" font-size="20" fill="#265FA8" font-weight="bold" text-anchor="end">75.00%</text>
-<text x="855" y="330" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">5.08°</text>
-<text x="957" y="330" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">153.1</text>
+<text x="855" y="330" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">5.24°</text>
+<text x="957" y="330" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">298.5</text>
 <text x="4" y="374" font-family="Arial" font-size="22" fill="#00796E" font-weight="bold" text-anchor="start">E8</text>
 <text x="168" y="374" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">4</text>
 <rect x="278" y="358" width="110" height="14" fill="#F2F5F7"/>
@@ -103,8 +103,8 @@
 <rect x="533" y="358" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="358" width="111.75" height="14" fill="#00796E"/>
 <text x="773" y="374" font-family="Arial" font-size="20" fill="#00796E" font-weight="bold" text-anchor="end">75.00%</text>
-<text x="855" y="374" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">2.81°</text>
-<text x="957" y="374" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">138.4</text>
+<text x="855" y="374" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">2.83°</text>
+<text x="957" y="374" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">321.5</text>
 <text x="4" y="418" font-family="Arial" font-size="22" fill="#75538F" font-weight="bold" text-anchor="start">L24</text>
 <text x="168" y="418" font-family="Arial" font-size="21" fill="#162D43" font-weight="normal" text-anchor="middle">4</text>
 <rect x="278" y="402" width="110" height="14" fill="#F2F5F7"/>
@@ -115,8 +115,8 @@
 <rect x="533" y="402" width="149" height="14" fill="#F2F5F7"/>
 <rect x="533" y="402" width="111.75" height="14" fill="#75538F"/>
 <text x="773" y="418" font-family="Arial" font-size="20" fill="#75538F" font-weight="bold" text-anchor="end">75.00%</text>
-<text x="855" y="418" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">2.71°</text>
-<text x="957" y="418" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">149.2</text>
+<text x="855" y="418" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">2.73°</text>
+<text x="957" y="418" font-family="Arial" font-size="20" fill="#162D43" font-weight="normal" text-anchor="end">307.5</text>
 <line x1="0" x2="960" y1="445" y2="445" stroke="#CFDCE4" stroke-width="2" stroke-dasharray="none"/>
 <text x="1" y="476" font-family="Arial" font-size="19" fill="#516577" font-weight="bold" text-anchor="start">Storage scale 0–5 bits per coordinate</text>
 <text x="532" y="476" font-family="Arial" font-size="19" fill="#516577" font-weight="bold" text-anchor="start">Recall scale 0–100%</text>
