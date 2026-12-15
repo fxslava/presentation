@@ -20,13 +20,20 @@ w,h=A4
 m=46; width=w-2*m
 lang=sys.argv[1]
 ru=lang=='RU'
-assert lang in ('EN','RU','NOTE')
+assert lang in ('EN','RU','NOTE','EN-reference','RESULTS')
 note=lang=='NOTE'
 stem='E8-verification' if note else f'Proposal-{lang}'
 if lang == 'EN':
- stem = 'Proposal-EN-reference'
- print('Rendering the bilingual reference edition. The supplied Proposal-EN.pdf is preserved.')
-pdf=Canvas(f'{stem}.pdf',pagesize=A4,initialFontName='Arial')
+ from publish_en import publish
+ publish()
+ sys.exit()
+if lang == 'RESULTS':
+ from results import publish
+ publish()
+ sys.exit()
+from io import BytesIO
+target = f'{stem}.pdf' if note else BytesIO()
+pdf=Canvas(target,pagesize=A4,initialFontName='Arial')
 pdf.setTitle("E8 technical verification" if note else 'Сжатие KV-кэша для ИИ-агентов на Ascend при контексте 1 млн токенов' if ru else 'KV Cache Compression for 1M-Token Agent Workloads on Ascend')
 pdf.setAuthor('Ascend KV engineering proposal')
 def rule(y):
@@ -36,15 +43,16 @@ def small(x,y,t,col=G):
 def par(s,size,lead,color=N,font='Arial',pre=0,post=9):
  global y
  s=re.sub(r'\*\*(.*?)\*\*',r'<b>\1</b>',s)
+ s=re.sub(r'\[(.*?)\]\(#.*?\)',r'<font color="#265FA8"><u>\1</u></font>',s)
  s=re.sub(r'\[(.*?)\]\((.*?)\)',r'<a href="\2" color="#265FA8"><u>\1</u></a>',s)
  p=Paragraph(s,ParagraphStyle('p',fontName=font,fontSize=size,leading=lead,textColor=HexColor(color)))
  y-=p.wrap(width,h)[1]+pre
  p.drawOn(pdf,m,y);y-=post
-for j,page in enumerate(Path(f'{stem}.md').read_text(encoding='utf8').split('\n---\n')):
+for j,page in enumerate(Path(f'{stem}.md').read_text(encoding='utf8').split('\n---\n')[:8]):
  y=h-65
  small(m,h-36,'ASCEND    /    ИССЛЕДОВАНИЕ KV-КЭША' if ru else 'ASCEND    /    KV CACHE RESEARCH',E)
  small(w-202,h-36,'TECHNICAL VERIFICATION' if note else (['01     ЗАДАЧА И ЦЕЛИ','02     СИНТЕТИЧЕСКИЙ ТЕСТ','03     КАЧЕСТВО ОТВЕТОВ','04     РЕАЛИЗАЦИЯ','05     ДЕКОДИРОВАНИЕ','06     БЮДЖЕТ ПАМЯТИ','07     ЗАПИСЬ ПРИ PREFILL','08     КРИТЕРИИ ПРИЁМКИ'] if ru else ['01     SCOPE AND TARGETS','02     SYNTHETIC RETRIEVAL','03     TASK QUALITY','04     IMPLEMENTATION','05     SPARSE DECODE','06     MEMORY BUDGET','07     PREFILL WRITES','08     ACCEPTANCE TESTS'])[j])
- rule(h-48);rule(43);small(m,26,'ТЕХНИЧЕСКОЕ ПРЕДЛОЖЕНИЕ     /     TURBOQUANT  /  E8  +  KVarN  +  FLASHKV' if ru else 'ENGINEERING PROPOSAL     /     TURBOQUANT  /  E8  +  KVarN  +  FLASHKV');small(w-76,26,'1  /  1' if note else f'{j+1}  /  8',E)
+ rule(h-48);rule(43);small(m,26,'ТЕХНИЧЕСКОЕ ПРЕДЛОЖЕНИЕ     /     TURBOQUANT  /  E8  +  KVarN  +  FLASHKV' if ru else 'ENGINEERING PROPOSAL     /     TURBOQUANT  /  E8  +  KVarN  +  FLASHKV');small(w-76,26,'1  /  1' if note else f'{j+1}  /  9',E)
  for t in page.strip().split('\n\n'):
   if note and t.startswith('## '):par(t[3:],13.4,16,E,'Arial-Bold',5,5)
   elif t.startswith('### '):par(t[4:],14.6,18,E,'Arial-Bold',9,7)
@@ -82,6 +90,11 @@ for j,page in enumerate(Path(f'{stem}.md').read_text(encoding='utf8').split('\n-
  print(j+1,round(y))
  pdf.showPage()
 pdf.save()
+if not note:
+ import pymupdf as fitz
+ from results import add_appendix
+ with fitz.open(stream=target.getvalue(),filetype='pdf') as body:
+  add_appendix(body,lang)
 if '--proof' in sys.argv:
  import pymupdf as fitz
  out=Path('../../../tmp/pdfs');out.mkdir(parents=True,exist_ok=True)

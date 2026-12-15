@@ -2,11 +2,17 @@
 
 See [E8 verification](E8-verification.md) for the benchmark implementation discrepancy and prefill controls.
 
-The proposal preserves the author’s independent E8 work and separates the original assignment, prototype, proposed integration and acceptance tests. Seven vector figures replace repeated tables. The final page pairs the decode target with measured prefill risk. All three original targets apply to one configuration. Agent parity remains an additional goal.
+The proposal preserves the author’s independent E8 work and separates the original assignment, prototype, proposed integration and acceptance tests. Seven vector figures replace repeated tables. Page eight pairs the decode target with measured prefill risk. All three original targets apply to one configuration. Agent parity remains an additional goal.
 
 ## Refined English edition
 
-[Proposal-EN.pdf](Proposal-EN.pdf) is the supplied publication file, preserved byte for byte. [Proposal-EN.md](Proposal-EN.md) transcribes its text and links to the seven vector figures extracted into figures/EN-refined/. The Russian edition retains the previous wording and layout.
+[Proposal-EN-refined.pdf](Proposal-EN-refined.pdf) preserves the supplied edition byte for byte. The current [English proposal](Proposal-EN.pdf) revises pages 3 and 4 for the partial LongBench v1 results. The Russian edition incorporates the same findings.
+
+## Partial LongBench v1 update
+
+The project owner's latest table supplies the [21 subset rows](longbench-v1.csv), including 18 measured E8 results. Appendix A in the [English](Proposal-EN.pdf#page=9) and [Russian](Proposal-RU.pdf#page=9) editions flags the eight E8 runs using streaming prefill and the Chinese retrieval build change. Unmarked rows have no additional condition specified. The historical LSHT score in report-rows.txt is from the earlier unmasked run. The later masked result is 22%. No new device runs were performed.
+
+The equal-weight mean of the nine displayed QA baseline scores is 56.62 F1, versus 56.08 in the submitted aggregate. E8 averages 55.15. The corresponding descriptive difference from unrounded means is −1.47 points, versus −0.93 in the aggregate. DuReader uses a different prefill policy. Comparisons mixing accuracy, ROUGE-L and F1 are excluded from the proposal averages.
 
 **Figure 2 discrepancy.** The supplied English chart shows 4.60° for three-bit Leech L24. The research table in report-rows.txt, the four-length mean rounded to two decimals, and the Russian chart give 4.57°. The English PDF and its extracted figure preserve the supplied value. No new experiment was provided for this difference.
 
@@ -25,15 +31,16 @@ The proposal preserves the author’s independent E8 work and separates the orig
 
 ## Rebuild
 
-The English build renders Proposal-EN-reference.md to Proposal-EN-reference.pdf for comparison with the Russian edition. It does not regenerate the supplied publication PDF. Keep the Markdown files beside figures/. Russian labels are in labels-ru.txt. Run the following from the extracted directory with Python 3.11 or later. SVG generation and aggregate checks use only the standard library. The PDF uses Arial from Windows Fonts. Set FONT_DIR to an equivalent folder containing arial.ttf, arialbd.ttf, ariali.ttf and arialbi.ttf on other systems.
+The English build applies the revised paragraphs on pages 3 and 4 to the preserved PDF with PyMuPDF. Other published pages retain their original layout. Both EN and RU targets append the complete LongBench v1 table from longbench-v1.csv to the PDF and Markdown, with a link on page 3. The optional EN-reference target renders the bilingual reference source. The optional RESULTS target creates stand-alone tables. Keep the Markdown files beside figures/. Russian labels are in labels-ru.txt. Run the following from the extracted directory with Python 3.11 or later. SVG generation and aggregate checks use only the standard library. The PDF uses Arial from Windows Fonts. Set FONT_DIR to an equivalent folder containing arial.ttf, arialbd.ttf, ariali.ttf and arialbi.ttf on other systems.
 
 ```sh
 python verify.py
 python figures.py
-python -m pip install reportlab==5.1.3
+python -m pip install reportlab==5.1.3 pymupdf
 python build.py EN
 python build.py RU
 python build.py NOTE
+python check_pdf.py
 ```
 
 The build regenerates figures/EN and figures/RU from figures.py. It leaves figures/EN-refined intact. The optional --proof flag and python check_pdf.py use PyMuPDF. Checks cover the supplied PDF checksum, each published PDF against its Markdown and figures, and the Russian numbers against the English reference. All chart text remains editable and the PDF contains vector shapes and embedded fonts. The source rows and scripts reproduce the charts and calculations, not the underlying NPU runs.

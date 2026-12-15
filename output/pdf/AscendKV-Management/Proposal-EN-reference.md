@@ -42,15 +42,15 @@ FP16, LM4 and E8 each answered all 200 English passage-retrieval items correctly
 
 *Figure 3. MuSiQue and 2WikiMQA account for 89% of the total F1 loss. The lower panel illustrates the effect of the logit difference Δ on the leading softmax weight, 1 / (1 + exp(−Δ)).*
 
-Across four English QA subsets, LM4 and FP16 both averaged approximately 61.74 F1. LM4 therefore provides a quality reference despite its storage overhead.
+**Partial LongBench v1 results** ([Appendix A](#appendix-a-longbench-v1-results)). Across four English QA subsets, E8 averaged **59.30 F1** versus **61.74** for both FP16 and LM4. E8 gained 1.79 points on TriviaQA. No Step-2 collapse loops were reported in the TurboQuant runs.
 
-### Diagnostic Evaluation
+### Prefill Policy and Quality
 
-**Effect of initial prefill.** For fresh prompts LM4 attention reads original K/V, while standalone E8 reads reconstructed K/V. This difference could contribute to the loss. Before any codec changes, paired trials will vary only the input to fresh attention, substituting original BF16 K/V while retaining E8 storage and decode.
+**Streaming prefill.** With 128 initial tokens and a 256-token window, E8 scored 22% on LSHT versus 50% without this mask and 53% for FP16. Passage counting reached 1.50%. The mask can hide examples and passages. On LCC (4.41) and RepoBench-P (2.67), conversational output may depress first-line scores. These runs cannot isolate codec error.
 
-Across the four context lengths, mean Spearman rank correlation was **0.993521 for two-bit E8** and **0.992616 for LM4**. Similar synthetic rankings can coexist with different F1 scores. The analysis will trace differences in logit gaps, attention weights on supporting passages and attention outputs for identical prefixes.
+**First controlled trial.** Fresh LM4 attention uses original K/V. E8 uses reconstructed K/V. Paired trials will restore original BF16 K/V for fresh attention only, keeping E8 storage, decode, visibility and scoring fixed. Despite similar synthetic Spearman correlations (two-bit E8 **0.993521**, LM4 **0.992616**), logit gaps, attention weights and outputs may diverge on identical prefixes.
 
-**Test conditions.** Report §2.1 covers Qwen3.5-27B-w8a8-mtp on Ascend 950PR with ACLGraph, 128-token pages and a 65,536-token window. LongBench v2 at 1M tokens and agent task completion require separate validation.
+**Test conditions.** Qwen3.5-27B-w8a8-mtp ran on Ascend 950PR with ACLGraph, 128-token pages and a 65,536-token context limit. LongBench v2 at 1M tokens and agent tasks remain pending.
 
 ---
 
@@ -66,7 +66,7 @@ After the BF16 prefill trial, the proposed kernel will combine rotation, separat
 
 ### Validation Sequence
 
-**Precision controls.** Comparisons of K2V2 with K4V2 and K2V4 isolate key and value precision, respectively. FP16 and LM4 provide baselines on MuSiQue, 2WikiMQA and HotpotQA. LSHT merits retesting after E8 accuracy fell from 53% to 50%.
+**Key and value formats.** Relative to K2V2, K4V2 changes only keys and K2V4 only values. FP16 and LM4 remain the baselines for MuSiQue, 2WikiMQA and HotpotQA. LSHT, counting and code trials will match prefill masks, templates and scoring across formats.
 
 **Reasoning quality.** After Hadamard rotation, [KVarN](https://arxiv.org/html/2606.03458v1) normalizes variance across tokens and channels. This helps preserve vector magnitudes and limits the accumulation of scaling errors during generation. On Qwen3-4B, two-bit KVarN achieved 60.0% accuracy on AIME24 versus 61.1% for FP16. Integration with E8 could preserve reasoning quality without offline calibration for each model. Trials will quantify accuracy, scale storage and latency. A persistent gap would justify testing [OSCAR](https://arxiv.org/abs/2605.17757) on values with layer-specific calibration for each checkpoint.
 
@@ -154,3 +154,41 @@ The **47.1× rise in mean TTFT** has no single confirmed cause. TurboQuant prefi
 Profiling will isolate graph mode (eager or piecewise) and writer choice on matched chunks. Trials will compare immediate and deferred cache bytes, outputs, TTFT, prefill throughput, peak memory and interference under load.
 
 **Recommendation.** Staged development of E8, KVarN and FlashKV is recommended. Quality, memory and agent trials precede throughput testing. Prefill optimization can proceed in parallel.
+
+---
+
+## Appendix A. LongBench v1 results
+
+E8 results cover 18 of 21 subsets. The baseline uses FP16 with ACLGraph. Scores follow the reported metric for each row. Δ is E8 minus baseline in score points. A dash indicates missing data or an invalid comparison.
+
+| Subset | Metric | n | FP16 | LM4 | E8 | Δ E8 | Run |
+|---|---|---:|---:|---:|---:|---:|---|
+| 2wikimqa | F1 | 200 | 68.06 | 68.07 | 64.71 | -3.35 |  |
+| hotpotqa | F1 | 200 | 68.02 | 68.31 | 67.15 | -0.87 |  |
+| musique | F1 | 200 | 55.22 | 55.70 | 51.26 | -3.96 |  |
+| multifieldqa_en | F1 | 150 | 55.66 | 54.89 | 54.07 | -1.59 |  |
+| multifieldqa_zh | F1 | 200 | 64.95 | 68.90 | 65.18 | +0.23 |  |
+| dureader | F1 | 200 | 29.29 | 29.64 | 24.36 | -4.93 | SWA 768 |
+| narrativeqa | F1 | ≤200 | 29.91 | — | 29.81 | -0.10 | ≤64K |
+| qasper | F1 | 200 | 47.51 | — | 47.03 | -0.48 |  |
+| triviaqa | F1 | 200 | 90.97 | — | 92.76 | +1.79 |  |
+| gov_report | ROUGE-L | 200 | 19.78 | 19.75 | 16.82 | -2.96 | SWA 768 |
+| qmsum | ROUGE-L | 200 | 16.75 | 16.80 | — | — | 768 |
+| vcsum | ROUGE-L | 200 | 12.67 | 12.76 | — | — | 768 |
+| multi_news | F1 | 200 | 31.43 | 31.33 | — | — | 768 |
+| trec | Acc | 200 | 79.50 | — | 69.00 | -10.50 | SWA |
+| lsht | Acc | 200 | 53.00 | — | 22.00 | -31.00 | SWA |
+| samsum | ROUGE-L | 200 | 30.07 | — | 26.79 | -3.28 | SWA |
+| passage_retrieval_en | Acc | 200 | 100.00 | 100.00 | 100.00 | 0.00 |  |
+| passage_retrieval_zh | Acc | 200 | 37.50 | 39.00 | 100.00 | — | Parser |
+| passage_count | Acc | 200 | 15.00 | 12.50 | 1.50 | -13.50 | SWA |
+| lcc | Edit Sim / F1 | 500 | 14.22 | 13.94 | 4.41 | -9.81 | SWA |
+| repobench-p | Edit Sim / F1 | 500 | 13.14 | 12.72 | 2.67 | -10.47 | SWA |
+
+**QA averages.** The first four rows average 61.74 / 61.74 / 59.30 F1 for FP16 / LM4 / E8. Across nine QA subsets, mean F1 was 56.62 for FP16 and 55.15 for E8. The supplied summary lists 61.77 for four-row LM4 and 56.08 for nine-row FP16. These recalculations use equal weights. DuReader used streaming prefill, so the nine-row gap cannot isolate E8 quality.
+
+**SWA** marks E8 runs with swa_sink_prefill, 128 sink tokens and a 256-token window. The mask can hide examples and passages. LSHT scored 50% without the mask and 22% with it. On LCC and RepoBench-P, conversational output averaging roughly 1,988 characters may reduce first-line edit similarity.
+
+**Run conditions.** The four summarization tasks used a 768-token output limit instead of 128. E8 DuReader also used 768. NarrativeQA covers inputs up to 64K. Chinese retrieval used a newer parser and chat template for E8, so no delta is shown. No Step-2 collapse loops were reported (Bang(!) = 0).
+
+**DuReader timing.** Under SWA, mean time to first token was 28,513.1 ms, prefill throughput was 353.7 tokens/s and median time per output token was 40.8 ms. The LSHT result was verified with vllm_api_general_chat.

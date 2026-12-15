@@ -1,0 +1,22 @@
+subset,metric,n,baseline,lm4,e8,condition
+2wikimqa,F1,200,68.06,68.07,64.71,
+hotpotqa,F1,200,68.02,68.31,67.15,
+musique,F1,200,55.22,55.70,51.26,
+multifieldqa_en,F1,150,55.66,54.89,54.07,
+multifieldqa_zh,F1,200,64.95,68.90,65.18,
+dureader,F1,200,29.29,29.64,24.36,SWA 768
+narrativeqa,F1,≤200,29.91,,29.81,≤64K
+qasper,F1,200,47.51,,47.03,
+triviaqa,F1,200,90.97,,92.76,
+gov_report,ROUGE-L,200,19.78,19.75,16.82,SWA 768
+qmsum,ROUGE-L,200,16.75,16.80,,768
+vcsum,ROUGE-L,200,12.67,12.76,,768
+multi_news,F1,200,31.43,31.33,,768
+trec,Acc,200,79.50,,69.00,SWA
+lsht,Acc,200,53.00,,22.00,SWA
+samsum,ROUGE-L,200,30.07,,26.79,SWA
+passage_retrieval_en,Acc,200,100.00,100.00,100.00,
+passage_retrieval_zh,Acc,200,37.50,39.00,100.00,Parser
+passage_count,Acc,200,15.00,12.50,1.50,SWA
+lcc,Edit Sim / F1,500,14.22,13.94,4.41,SWA
+repobench-p,Edit Sim / F1,500,13.14,12.72,2.67,SWA
