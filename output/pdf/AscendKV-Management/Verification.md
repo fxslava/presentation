@@ -4,10 +4,16 @@ See [E8 verification](E8-verification.md) for the benchmark implementation discr
 
 The proposal preserves the author’s independent E8 work and separates the original assignment, prototype, proposed integration and acceptance tests. Seven vector figures replace repeated tables. The final page pairs the decode target with measured prefill risk. All three original targets apply to one configuration. Agent parity remains an additional goal.
 
+## Refined English edition
+
+[Proposal-EN.pdf](Proposal-EN.pdf) is the supplied publication file, preserved byte for byte. [Proposal-EN.md](Proposal-EN.md) transcribes its text and links to the seven vector figures extracted into figures/EN-refined/. The Russian edition retains the previous wording and layout.
+
+**Figure 2 discrepancy.** The supplied English chart shows 4.60° for three-bit Leech L24. The research table in report-rows.txt, the four-length mean rounded to two decimals, and the Russian chart give 4.57°. The English PDF and its extracted figure preserve the supplied value. No new experiment was provided for this difference.
+
 ## Evidence and limitations
 
 - **Retrieval definition.** C:/ascend-moe-engine at 21c8e01e368429a44363415d4ffd999dc0d9d142, tests/research/README.md:52–56 and niah_attention_regression.py:115–116,144–148 document the 512-token selection budget divided by four. The DSV4 MLA sweep fixes TOP_K at 128 and uses 16 targets (dsv4_mla_niah_benchmark.py:98–107,699–711,727–731,757–759). For each query it counts higher-scoring compressed slots plus tied slots with lower IDs. Zero-based ranks below 128 count as hits. At 1,048,576 tokens the search spans 262,144 compressed slots. These need not be adjacent or occupy one physical page. Independently, C:/vllm-ascend at fc0b89313, vllm_ascend/attention/turboquant_config.py:224 sets the kernel block to 128 tokens.
-- **Published retrieval metrics.** Both editions follow report-rows.txt, rows 8–16. Recall uses the 1M-token run. Rank, Spearman correlation and counterfactual phase error use unweighted averages across the four lengths in retrieval-sweep.csv, as in summarize_faithful_dsv4_ablations.py:107–128. For two-bit E8 these are 346.7, 0.993521 and 8.13°. For LM4 they are 298.5, 0.992616 and 5.24°. The underlying rotary lanes remained unquantized.
+- **Published retrieval metrics.** The original bilingual reference follows report-rows.txt, rows 8–16. Recall uses the 1M-token run. Rank, Spearman correlation and counterfactual phase error use unweighted averages across the four lengths in retrieval-sweep.csv, as in summarize_faithful_dsv4_ablations.py:107–128. For two-bit E8 these are 346.7, 0.993521 and 8.13°. For LM4 they are 298.5, 0.992616 and 5.24°. The underlying rotary lanes remained unquantized.
 - **KVarN.** [Table 1](https://arxiv.org/html/2606.03458v1) reports Qwen3-4B AIME24 mean accuracy of 60.0% with 2/2-bit KVarN (2.3 bits per element including overhead) and 61.1% with FP16. The published test did not evaluate this E8 integration.
 - **Budget and performance.** The 128 MiB cap less 80–96 MiB of compressed K2V2 leaves 32–48 MiB before overhead. Any additional KVarN coefficients reduce space for FlashKV. When FP16 cannot run on the target at 1M, shorter paired tests and a larger reference system cannot establish the target hardware throughput ratio. Offload and extrapolation are excluded from acceptance evidence.
 - **Nominal precision.** The author specifies 2, 3 and 4 bits per coordinate, corresponding to 16-, 24- and 32-bit E8 codewords. Validate packed retrieval and account for scales and physical alignment separately. LM3 implementation history comes from the project owner. The production capability table in C:/Ascend/turboquant-core/benchmarks/README.md:114 marks LM3 unsupported. No LM3 speed measurement is assumed.
@@ -19,7 +25,7 @@ The proposal preserves the author’s independent E8 work and separates the orig
 
 ## Rebuild
 
-Keep both Proposal-EN.md and Proposal-RU.md beside figures/. Russian labels are in labels-ru.txt. Run the following from the extracted directory with Python 3.11 or later. SVG generation and aggregate checks use only the standard library. The PDF uses Arial from Windows Fonts. Set FONT_DIR to an equivalent folder containing arial.ttf, arialbd.ttf, ariali.ttf and arialbi.ttf on other systems.
+The English build renders Proposal-EN-reference.md to Proposal-EN-reference.pdf for comparison with the Russian edition. It does not regenerate the supplied publication PDF. Keep the Markdown files beside figures/. Russian labels are in labels-ru.txt. Run the following from the extracted directory with Python 3.11 or later. SVG generation and aggregate checks use only the standard library. The PDF uses Arial from Windows Fonts. Set FONT_DIR to an equivalent folder containing arial.ttf, arialbd.ttf, ariali.ttf and arialbi.ttf on other systems.
 
 ```sh
 python verify.py
@@ -30,4 +36,4 @@ python build.py RU
 python build.py NOTE
 ```
 
-The build regenerates the SVGs, so preserve manual changes in figures.py. The optional --proof flag and the cross-language comparison (python check_pdf.py) use PyMuPDF. All chart text remains editable and the PDF contains vector shapes and embedded fonts. The source rows and scripts reproduce the charts and calculations, not the underlying NPU runs.
+The build regenerates figures/EN and figures/RU from figures.py. It leaves figures/EN-refined intact. The optional --proof flag and python check_pdf.py use PyMuPDF. Checks cover the supplied PDF checksum, each published PDF against its Markdown and figures, and the Russian numbers against the English reference. All chart text remains editable and the PDF contains vector shapes and embedded fonts. The source rows and scripts reproduce the charts and calculations, not the underlying NPU runs.

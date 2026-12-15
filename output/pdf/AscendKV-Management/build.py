@@ -23,6 +23,9 @@ ru=lang=='RU'
 assert lang in ('EN','RU','NOTE')
 note=lang=='NOTE'
 stem='E8-verification' if note else f'Proposal-{lang}'
+if lang == 'EN':
+ stem = 'Proposal-EN-reference'
+ print('Rendering the bilingual reference edition. The supplied Proposal-EN.pdf is preserved.')
 pdf=Canvas(f'{stem}.pdf',pagesize=A4,initialFontName='Arial')
 pdf.setTitle("E8 technical verification" if note else 'Сжатие KV-кэша для ИИ-агентов на Ascend при контексте 1 млн токенов' if ru else 'KV Cache Compression for 1M-Token Agent Workloads on Ascend')
 pdf.setAuthor('Ascend KV engineering proposal')
