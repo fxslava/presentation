@@ -8,6 +8,10 @@ The proposal preserves the author’s independent E8 work and separates the orig
 
 [Proposal-EN-refined.pdf](Proposal-EN-refined.pdf) preserves the supplied edition byte for byte. The current [English proposal](Proposal-EN.pdf) revises pages 3 and 4 for the partial LongBench v1 results. The Russian edition incorporates the same findings.
 
+## Appendix B
+
+The first page of each proposal links to the glossary on page 10. Its 28 entries are grouped by topic. The glossary text comes from the last section of each Markdown file. The PDF renderer in glossary.py preserves the links to the four papers.
+
 ## Partial LongBench v1 update
 
 The project owner's latest table supplies the [21 subset rows](longbench-v1.csv), including 18 measured E8 results. Appendix A in the [English](Proposal-EN.pdf#page=9) and [Russian](Proposal-RU.pdf#page=9) editions flags the eight E8 runs using streaming prefill and the Chinese retrieval build change. Unmarked rows have no additional condition specified. The historical LSHT score in report-rows.txt is from the earlier unmasked run. The later masked result is 22%. No new device runs were performed.
@@ -31,7 +35,7 @@ The equal-weight mean of the nine displayed QA baseline scores is 56.62 F1, vers
 
 ## Rebuild
 
-The English build applies the revised paragraphs on pages 3 and 4 to the preserved PDF with PyMuPDF. Other published pages retain their original layout. Both EN and RU targets append the complete LongBench v1 table from longbench-v1.csv to the PDF and Markdown, with a link on page 3. The optional EN-reference target renders the bilingual reference source. The optional RESULTS target creates stand-alone tables. Keep the Markdown files beside figures/. Russian labels are in labels-ru.txt. Run the following from the extracted directory with Python 3.11 or later. SVG generation and aggregate checks use only the standard library. The PDF uses Arial from Windows Fonts. Set FONT_DIR to an equivalent folder containing arial.ttf, arialbd.ttf, ariali.ttf and arialbi.ttf on other systems.
+The English build applies the revised paragraphs on pages 3 and 4 to the preserved PDF with PyMuPDF. Other published pages retain their original layout. Both EN and RU targets append the complete LongBench v1 table from longbench-v1.csv to the PDF and Markdown, on page 9 with a link on page 3. Page 10 contains the glossary in both formats. The optional EN-reference target renders the bilingual reference source. The optional RESULTS target creates stand-alone tables. Keep the Markdown files beside figures/. Russian labels are in labels-ru.txt. Run the following from the extracted directory with Python 3.11 or later. SVG generation and aggregate checks use only the standard library. The PDF uses Arial from Windows Fonts. Set FONT_DIR to an equivalent folder containing arial.ttf, arialbd.ttf, ariali.ttf and arialbi.ttf on other systems.
 
 ```sh
 python verify.py

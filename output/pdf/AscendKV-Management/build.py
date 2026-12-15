@@ -52,8 +52,10 @@ for j,page in enumerate(Path(f'{stem}.md').read_text(encoding='utf8').split('\n-
  y=h-65
  small(m,h-36,'ASCEND    /    ИССЛЕДОВАНИЕ KV-КЭША' if ru else 'ASCEND    /    KV CACHE RESEARCH',E)
  small(w-202,h-36,'TECHNICAL VERIFICATION' if note else (['01     ЗАДАЧА И ЦЕЛИ','02     СИНТЕТИЧЕСКИЙ ТЕСТ','03     КАЧЕСТВО ОТВЕТОВ','04     РЕАЛИЗАЦИЯ','05     ДЕКОДИРОВАНИЕ','06     БЮДЖЕТ ПАМЯТИ','07     ЗАПИСЬ ПРИ PREFILL','08     КРИТЕРИИ ПРИЁМКИ'] if ru else ['01     SCOPE AND TARGETS','02     SYNTHETIC RETRIEVAL','03     TASK QUALITY','04     IMPLEMENTATION','05     SPARSE DECODE','06     MEMORY BUDGET','07     PREFILL WRITES','08     ACCEPTANCE TESTS'])[j])
- rule(h-48);rule(43);small(m,26,'ТЕХНИЧЕСКОЕ ПРЕДЛОЖЕНИЕ     /     TURBOQUANT  /  E8  +  KVarN  +  FLASHKV' if ru else 'ENGINEERING PROPOSAL     /     TURBOQUANT  /  E8  +  KVarN  +  FLASHKV');small(w-76,26,'1  /  1' if note else f'{j+1}  /  9',E)
+ rule(h-48);rule(43);small(m,26,'ТЕХНИЧЕСКОЕ ПРЕДЛОЖЕНИЕ     /     TURBOQUANT  /  E8  +  KVarN  +  FLASHKV' if ru else 'ENGINEERING PROPOSAL     /     TURBOQUANT  /  E8  +  KVarN  +  FLASHKV');small(w-76,26,'1  /  1' if note else f'{j+1}  /  10',E)
  for t in page.strip().split('\n\n'):
+  if j==0 and t.startswith(('[Глоссарий](', '[Glossary](')):
+   continue  # Rendered in the page header by glossary.navigation.
   if note and t.startswith('## '):par(t[3:],13.4,16,E,'Arial-Bold',5,5)
   elif t.startswith('### '):par(t[4:],14.6,18,E,'Arial-Bold',9,7)
   elif t.startswith('#'):

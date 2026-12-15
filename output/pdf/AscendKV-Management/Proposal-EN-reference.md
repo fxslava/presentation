@@ -14,6 +14,8 @@ Beyond the original scalar assignment, the author independently evaluated lattic
 
 *Figure 1. Proposed K2V2 architecture. The indexer retains final control of page selection. The proposed integration uses memory saved by compression to reduce the time spent waiting for page reconstruction.*
 
+[Glossary](#appendix-b-glossary)
+
 ---
 
 ## Retrieval Accuracy and Storage Efficiency
@@ -192,3 +194,71 @@ E8 results cover 18 of 21 subsets. The baseline uses FP16 with ACLGraph. Scores 
 **Run conditions.** The four summarization tasks used a 768-token output limit instead of 128. E8 DuReader also used 768. NarrativeQA covers inputs up to 64K. Chinese retrieval used a newer parser and chat template for E8, so no delta is shown. No Step-2 collapse loops were reported (Bang(!) = 0).
 
 **DuReader timing.** Under SWA, mean time to first token was 28,513.1 ms, prefill throughput was 353.7 tokens/s and median time per output token was 40.8 ms. The LSHT result was verified with vllm_api_general_chat.
+
+---
+
+## Appendix B. Glossary
+
+### Model and memory
+
+**Token and context.** A token is a unit of text. The context is the sequence of tokens available to the model. Here 1M means 1,048,576 tokens.
+
+**KV cache (Key–Value cache).** Stores keys (K) and values (V) for earlier tokens. The model uses keys to determine attention weights and combines the values using those weights.
+
+**Cache page.** A block of memory for a group of tokens. The GLM budget assumes 128 tokens per page.
+
+**DSV4, GLM and Qwen.** DeepSeek-V4 informs the retrieval test, GLM the memory budget. Qwen models supplied quality and timing results.
+
+**HBM (High Bandwidth Memory).** Accelerator memory that holds model weights, the KV cache and working buffers.
+
+**NPU (Neural Processing Unit).** A processor for neural networks. Ascend Cube units handle matrix operations and Vector units handle vector operations.
+
+**FP16, BF16, FP32.** The number gives the bit width. BF16 (Brain Floating Point) has a wider range and lower precision than FP16 (Floating Point).
+
+**KiB, MiB, GiB.** A kibibyte contains 1024 bytes, a mebibyte 1024 KiB and a gibibyte 1024 MiB.
+
+### Compression and reconstruction
+
+**TurboQuant.** After rotation of K and V, quantization replaces coordinates with short codes. Dequantization recovers approximate values from codes and scales.
+
+**LM2, LM3, LM4 (Lloyd–Max).** Scalar quantization encodes each coordinate separately. The digit gives the number of bits per code before metadata.
+
+**VQ (Vector Quantization).** One code represents a group of coordinates. The Gosset E8 lattice groups 8 coordinates and the Leech L24 lattice groups 24.
+
+**K2V2, K4V2, K2V4.** The digits indicate bits per key and value coordinate. K4V2 uses 4 and 2 bits respectively. Scales and alignment require extra space.
+
+**[KVarN](https://arxiv.org/abs/2606.03458) (KV cache variance normalization).** Normalizing variance across tokens and channels reduces scaling errors without offline calibration.
+
+**[OSCAR](https://arxiv.org/abs/2605.17757) (Offline Spectral Covariance-Aware Rotation).** A method that uses layer statistics to select rotations. It requires offline model calibration.
+
+### Attention and execution
+
+**Prefill and decode.** During prefill the model processes the input context and fills the cache. During decode it uses the cache to generate the continuation.
+
+**Sparse attention and top-k.** The indexer selects the k highest-scoring positions or blocks. Only the selected data contribute to attention.
+
+**FlashKV.** The proposed system reuses dequantized pages and prepares likely pages in advance. The indexer selects the final set.
+
+**[MSA2](https://arxiv.org/abs/2612.07395) and [MFlashKV](https://arxiv.org/abs/2612.09588).** MiniMax Sparse Attention 2 describes early block selection. MFlashKV applies it to retrieval from storage.
+
+**SWA (Sliding Window Attention).** Attention over recent tokens. The swa_sink_prefill mode also retains access to the first prompt tokens.
+
+**MLA and RoPE.** Multi-Head Latent Attention stores a compact representation of keys and values. Rotary Position Embedding encodes token positions by rotating vectors.
+
+**ACLGraph.** Ascend can record and replay a graph of operations. Eager mode dispatches operations individually. Piecewise mode replays selected regions as graphs.
+
+### Metrics and evaluation
+
+**TTFT (Time to First Token).** Time from sending a request to receiving the first token. Decode throughput measures output tokens per second.
+
+**Recall@128.** Fraction of queries whose target ranks in the top 128. Retrieval depth of 128 is independent of page size.
+
+**Rank and Spearman correlation.** Rank gives a target’s position starting at zero. Correlation measures agreement with the reference ordering.
+
+**LongBench and QA.** LongBench evaluates long-context performance. QA (Question Answering) tests answers to questions about the input text.
+
+**Acc and F1.** Accuracy is the fraction of correct answers. F1 is the harmonic mean of precision and recall when matching an answer to a reference.
+
+**ROUGE-L and Edit Sim.** These metrics measure similarity to a reference using the longest common subsequence and edit distance, respectively.
+
+**n and Δ E8.** In Appendix A, n is the sample count. Δ E8 is the E8 score minus the baseline score in points.

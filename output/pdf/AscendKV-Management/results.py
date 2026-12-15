@@ -80,7 +80,7 @@ def render(rows, lang, appendix=False):
         label(549 if not ru else 393,806 if ru else 808,tr("09    /    TASK QUALITY","09     КАЧЕСТВО ОТВЕТОВ"),MUTED,True,9,right=not ru)
         label(margin,26,tr("ENGINEERING PROPOSAL     /     E8 VQ  +  KVarN  +  FlashKV",
                            "ТЕХНИЧЕСКОЕ ПРЕДЛОЖЕНИЕ     /     TURBOQUANT  /  E8  +  KVarN  +  FLASHKV"),MUTED,True,9 if ru else 8.8)
-        label(519 if ru else 522.5,26,tr("9   /   9","9  /  9"),TEAL,True,9)
+        label(519 if ru else 517.5,26,tr("9   /   10","9  /  10"),TEAL,True,9)
         label(margin,752,title,NAVY,True,22 if ru else 23)
     else:
         label(42,807,"ASCEND    /    KV CACHE",TEAL,True)
@@ -139,13 +139,15 @@ def add_appendix(doc, lang):
     stem = f"Proposal-{lang}"
     md = Path(stem + ".md")
     pages = md.read_text(encoding="utf8").strip().split("\n---\n")
-    assert len(pages) in (8, 9)
+    import glossary
+    assert len(pages) == 10
     content, appendix = render(subset_rows(), lang, appendix=True)
-    if len(pages) == 9:
-        assert pages[-1].strip().startswith(appendix.splitlines()[0])
-    pages = pages[:8] + [appendix]
-    with fitz.open(stream=content,filetype="pdf") as tail:
-        doc.insert_pdf(tail)
+    assert pages[8].strip().startswith(appendix.splitlines()[0])
+    pages[8] = appendix
+    for part in (content, glossary.render(pages[9], lang=="RU")):
+        with fitz.open(stream=part,filetype="pdf") as tail:
+            doc.insert_pdf(tail)
+    glossary.navigation(doc, lang=="RU")
     titles = [p.strip().splitlines()[0].lstrip("# ") for p in pages]
     doc.set_toc([[1, t, i] for i,t in enumerate(titles,1)])
     doc.set_metadata({**doc.metadata, "title": titles[0], "author":"Ascend KV engineering proposal"})

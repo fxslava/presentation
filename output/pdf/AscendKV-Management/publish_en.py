@@ -18,11 +18,11 @@ def publish():
     # Change only the total in the original page-number strings.
     for i, page in enumerate(doc, 1):
         old = f"({i}   /   8)".encode()
-        new = f"({i}   /   9)".encode()
+        new = f"({i}   /   10)".encode()
         stream, = page.get_contents()
         data = doc.xref_stream(stream)
         assert data.count(old) == 1
-        doc.update_stream(stream, data.replace(old, new))
+        doc.update_stream(stream, data.replace(old, new).replace(b"522.4858 26 Tm", b"517.48 26 Tm"))
     # Keep the original illustrations, other paragraphs and link annotations.
     for index, start, stop, top, bottom in [(2, 4, 9, 414, 780), (3, 6, 7, 575, 655)]:
         page = doc[index]
