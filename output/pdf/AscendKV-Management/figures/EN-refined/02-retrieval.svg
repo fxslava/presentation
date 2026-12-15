@@ -84,7 +84,7 @@
 <path transform="matrix(.505,0,0,-.505,4,12.989807)" d="M555-258H682V-247H555Z" fill="#e9f0f6" fill-rule="evenodd"/>
 <path transform="matrix(.505,0,0,-.505,4,12.989807)" d="M555-258H650.25V-247H555Z" fill="#755397" fill-rule="evenodd"/>
 <text fill="#755397" xml:space="preserve" transform="matrix(.505 0 -0 .505 4 12.989807)" font-size="18" font-family="Liberation Sans" font-weight="bold"><tspan y="260" x="705.9512 715.95919 725.96719 730.9712 740.9792 750.9872">75.00%</tspan></text>
-<text fill="#163049" xml:space="preserve" transform="matrix(.505 0 -0 .505 4 12.989807)" font-size="18" font-family="Liberation Sans"><tspan y="260" x="815.7686 825.7766 830.78067 840.78866 850.79666">4.60&#x00b0;</tspan></text>
+<text fill="#163049" xml:space="preserve" transform="matrix(.505 0 -0 .505 4 12.989807)" font-size="18" font-family="Liberation Sans"><tspan y="260" x="815.7686 825.7766 830.78067 840.78866 850.79666">4.57&#x00b0;</tspan></text>
 <text fill="#163049" xml:space="preserve" transform="matrix(.505 0 -0 .505 4 12.989807)" font-size="18" font-family="Liberation Sans"><tspan y="260" x="949.9561 959.9641 969.9721 979.9801 984.98416">324.0</tspan></text>
 <path transform="matrix(.505,0,0,-.505,4,12.989807)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#c9d8e3" d="M0-271H1000"/>
 <text fill="#225cab" xml:space="preserve" transform="matrix(.505 0 -0 .505 4 12.989807)" font-size="20" font-family="Liberation Sans" font-weight="bold"><tspan y="299" x="4 16.220002 32.880006">LM4</tspan></text>

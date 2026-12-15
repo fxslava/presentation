@@ -77,10 +77,10 @@ def render(rows, lang, appendix=False):
         doc.line(margin, 794 if ru else 796, 595-margin, 794 if ru else 796)
         doc.line(margin, 43 if ru else 44, 595-margin, 43 if ru else 44)
         label(margin, 806 if ru else 808, tr("ASCEND    /    KV CACHE","ASCEND    /    ИССЛЕДОВАНИЕ KV-КЭША"),TEAL,True,9)
-        label(549 if not ru else 393,806 if ru else 808,tr("09    /    TASK QUALITY","09     КАЧЕСТВО ОТВЕТОВ"),MUTED,True,9,right=not ru)
+        label(549 if not ru else 393,806 if ru else 808,tr("11    /    TASK QUALITY","11     КАЧЕСТВО ОТВЕТОВ"),MUTED,True,9,right=not ru)
         label(margin,26,tr("ENGINEERING PROPOSAL     /     E8 VQ  +  KVarN  +  FlashKV",
                            "ТЕХНИЧЕСКОЕ ПРЕДЛОЖЕНИЕ     /     TURBOQUANT  /  E8  +  KVarN  +  FLASHKV"),MUTED,True,9 if ru else 8.8)
-        label(519 if ru else 517.5,26,tr("9   /   10","9  /  10"),TEAL,True,9)
+        label(514 if ru else 512.5,26,tr("11   /   12","11  /  12"),TEAL,True,9)
         label(margin,752,title,NAVY,True,22 if ru else 23)
     else:
         label(42,807,"ASCEND    /    KV CACHE",TEAL,True)
@@ -140,11 +140,13 @@ def add_appendix(doc, lang):
     md = Path(stem + ".md")
     pages = md.read_text(encoding="utf8").strip().split("\n---\n")
     import glossary
-    assert len(pages) == 10
+    import plan_pages
+    assert len(pages) == 12
     content, appendix = render(subset_rows(), lang, appendix=True)
-    assert pages[8].strip().startswith(appendix.splitlines()[0])
-    pages[8] = appendix
-    for part in (content, glossary.render(pages[9], lang=="RU")):
+    assert pages[10].strip().startswith(appendix.splitlines()[0])
+    pages[10] = appendix
+    plan = plan_pages.render(pages[8:10],lang=="RU")
+    for part in (plan,content, glossary.render(pages[11], lang=="RU")):
         with fitz.open(stream=part,filetype="pdf") as tail:
             doc.insert_pdf(tail)
     glossary.navigation(doc, lang=="RU")
@@ -154,6 +156,6 @@ def add_appendix(doc, lang):
     page = doc[2]
     phrase = "Приложение А" if lang == "RU" else "Appendix A"
     link, = page.search_for(phrase)
-    page.insert_link({"kind":fitz.LINK_GOTO,"from":link, "page":8, "to":fitz.Point(0,0)})
+    page.insert_link({"kind":fitz.LINK_GOTO,"from":link, "page":10, "to":fitz.Point(0,0)})
     doc.save(stem + ".pdf",garbage=4,deflate=True)
     md.write_text("\n\n---\n\n".join(p.strip() for p in pages)+"\n", encoding="utf8")

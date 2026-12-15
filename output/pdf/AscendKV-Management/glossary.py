@@ -32,7 +32,7 @@ def navigation(doc, ru):
     with fitz.open(stream=target.getvalue(), filetype="pdf") as layer:
         page.show_pdf_page(page.rect, layer, 0)
     rect, = page.search_for(word)
-    page.insert_link({"kind":fitz.LINK_GOTO,"from":rect,"page":9,"to":fitz.Point(0,0)})
+    page.insert_link({"kind":fitz.LINK_GOTO,"from":rect,"page":11,"to":fitz.Point(0,0)})
 
 
 def render(markdown, ru):
@@ -52,14 +52,14 @@ def render(markdown, ru):
         pdf.line(margin,height,595-margin,height)
     if ru:
         label(margin,806,"ASCEND    /    ИССЛЕДОВАНИЕ KV-КЭША",TEAL)
-        label(393,806,"10     ГЛОССАРИЙ")
+        label(393,806,"12     ГЛОССАРИЙ")
         label(margin,26,"ТЕХНИЧЕСКОЕ ПРЕДЛОЖЕНИЕ     /     TURBOQUANT  /  E8  +  KVarN  +  FLASHKV")
-        label(514,26,"10  /  10",TEAL)
+        label(514,26,"12  /  12",TEAL)
     else:
         label(margin,808,"ASCEND    /    KV CACHE",TEAL)
-        label(550,808,"10    /    GLOSSARY",right=True)
+        label(550,808,"12    /    GLOSSARY",right=True)
         label(margin,26,"ENGINEERING PROPOSAL     /     E8 VQ  +  KVarN  +  FlashKV",size=8.8)
-        label(550,26,"10   /   10",TEAL,right=True)
+        label(550,26,"12   /   12",TEAL,right=True)
     label(margin,752,title,INK,23)
     gap = 22
     width = (595-2*margin-gap)/2

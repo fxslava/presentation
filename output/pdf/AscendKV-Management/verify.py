@@ -45,4 +45,20 @@ assert tq>base and round(tq/base,2)==1
 tq,base=[nums(x)[0] for x in row('TTFT (Average')[1:3]]
 assert round(tq/base,1)==47.1
 assert [nums(x)[0] for x in row('TPOT (Average')[1:3]]==[24.4,24.3]
-print('Checked all retrieval and multi-hop rows, English QA means, budget inputs and timing comparisons.')
+# One logical 16-bit copy per model, with the original history compression.
+tokens=1048576
+gib=2**30
+main=(43*128+21*tokens//4+20*tokens//128)*512*2/gib
+index=21*tokens//4*128*2/gib
+glm=tokens*78*(512+64)*2/gib
+sizes=[main,index,main+index,(main+index)/4,main/8+index,glm]
+assert [round(x,2) for x in sizes]==[5.41,1.31,6.72,1.68,1.99,87.75]
+assert [8*64-w for w in [160,744,753]]==[352,-232,-241]
+for lang in ['EN','RU']:
+ pages=Path(f'Proposal-{lang}.md').read_text(encoding='utf8').split('\n---\n')
+ sizing=pages[8].replace(',','.')
+ for size in sizes:
+  assert f'{size:.2f}' in sizing, (lang,size)
+ assert all(str(n) in sizing for n in [352,232,241])
+ assert all(term in pages[9] for term in ('2027','910B','950PR','DeepSeek-V4-Flash','KVarN','FlashKV','LM4','E8'))
+print('Checked retrieval, multi-hop QA, English QA means, timing, budgets and deployment estimates.')
